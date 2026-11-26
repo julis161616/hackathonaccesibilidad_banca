@@ -80,19 +80,40 @@ La frase que queremos poder decir al final:
 ## 🚀 Probarlo
 
 ```
-prototipo/
-  index.html   Prototipo navegable (HTML + JavaScript, sin dependencias)
-  theme.css    Tema: colores, tipografía, bordes
-assets/        Animaciones (SVG) de este README
+web/                     La web (aquí se trabaja)
+  index.html             Estructura de la página
+  css/theme.css          Colores de marca, tipografía, bordes
+  css/app.css            Diseño y componentes
+  js/core.js             Datos, estado y cálculo del préstamo
+  js/perfiles.js         Perfiles de usuario (letra, voz, ...)
+  js/terminos.js         Términos legales del precheck
+  js/pantallas.js        Contenido de cada pantalla
+  js/app.js              Navegación, eventos, voz y arranque
+prototipo/               Versión v4 en un solo archivo (referencia, no se toca)
+assets/                  Animaciones (SVG) de este README
 ```
 
-Abre `prototipo/index.html` en el navegador. En un móvil se omite el paso de salto al móvil; en un ordenador aparece. Para saltar directo a la revisión (como si llegaras desde el móvil) añade `#revision` a la URL.
+Abre `web/index.html` en el navegador (doble clic). No hace falta instalar nada. Para saltar a la revisión, como si llegaras desde el móvil, añade `#revision` a la URL. Con `#demo` se activa el modo rápido.
 
 > Todos los datos de la demo son inventados. No es un banco real ni un contrato real.
 
+### 👥 Quién toca qué
+
+| Quién | Archivos | Para qué |
+|---|---|---|
+| Diseño | `css/theme.css`, `css/app.css`, `index.html` | Aspecto, logo, tamaños, contraste |
+| Funcionalidades por usuario | `js/perfiles.js`, `js/terminos.js` | Perfiles, textos, ajustes por usuario |
+| Compartidos (avisad antes) | `js/pantallas.js`, `js/app.js` | Pantallas y lógica |
+
+Si cada uno se queda en su zona casi nunca habrá conflictos al hacer `git pull`.
+
+### ➕ Añadir un perfil de usuario
+
+Abre `web/js/perfiles.js`. Allí hay una lista de perfiles y los pasos para añadir uno nuevo. Los perfiles se nombran por el uso ("Letra grande y voz"), nunca por la discapacidad.
+
 ### 🎨 Tema y marca
 
-Todo el aspecto sale de `prototipo/theme.css`. Ahora lleva un estilo bancario neutro con "Banco Ejemplo". Si la organización facilita la guía de marca de un banco y confirma que se puede usar en la propuesta, se cambian los valores allí (y el logo de la cabecera de `index.html`). Comprobad el contraste después de cambiar colores. El modo de contraste alto no depende del tema.
+Los colores salen de `web/css/theme.css`. Ahora lleva un estilo bancario neutro con "Banco Ejemplo". Si la organización facilita la guía de marca de un banco y confirma que se puede usar en la propuesta, se cambian los valores allí (y el logo de la cabecera de `web/index.html`). Comprobad el contraste después de cambiar colores. El modo de contraste alto no depende del tema.
 
 ---
 

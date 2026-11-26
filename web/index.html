@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo accesible</title>
+<!-- Colores de marca (cambiables) y diseño -->
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <p class="demo" role="note">Demostración · banco ficticio · datos inventados</p>
+  <!-- LOGO: cambiad estas líneas (o poned una imagen con alt) al aplicar la identidad del banco -->
+  <header class="brandbar">
+    <span class="logo-mark" aria-hidden="true">BE</span>
+    <span class="logo-name">Banco Ejemplo<span class="logo-sub">Préstamos</span></span>
+    <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Letra grande y voz" title="Letra grande y voz">Aa</button>
+  </header>
+  <div class="stepline">
+    <p id="steptxt" class="step" aria-hidden="true"></p>
+  </div>
+
+  <main id="main"></main>
+
+  <footer class="bar">
+    <p id="msg" class="msg" role="status"></p>
+    <button id="next" type="button" class="primary">Continuar</button>
+    <div class="row">
+      <button id="back" type="button" class="secondary">Atrás</button>
+      <button id="listen" type="button" class="secondary" aria-label="Escuchar esta pantalla" hidden>Escuchar</button>
+    </div>
+  </footer>
+</div>
+
+<noscript><p style="padding:1rem">Esta web necesita JavaScript.</p></noscript>
+
+<!-- QR de la demo -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<!-- Orden importa: cada archivo usa lo anterior -->
+<script src="js/core.js"></script>       <!-- datos, estado, cálculo del préstamo -->
+<script src="js/perfiles.js"></script>   <!-- perfiles de usuario (letra, voz, ...) -->
+<script src="js/terminos.js"></script>   <!-- términos legales del precheck -->
+<script src="js/pantallas.js"></script>  <!-- contenido de cada pantalla -->
+<script src="js/app.js"></script>        <!-- navegación, eventos, voz, arranque -->
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* =====================================================================
+   TEMA · único archivo que hay que cambiar para vestir la demo con la
+   identidad de un banco.
+
+   Ahora lleva un estilo bancario NEUTRO ("Banco Ejemplo"). Cuando la
+   organización facilite la guía de marca de Sabadell (y confirme que se
+   puede usar en la propuesta), sustituid los valores de abajo.
+
+   Tras cambiar colores, comprobad el contraste:
+     - texto normal: mínimo 4,5 a 1 (aquí buscamos 7 a 1)
+     - el modo de contraste alto (amarillo sobre negro) NO se toca desde aquí
+   El logo está en el <header> de index.html (cambiad el texto o poned una imagen).
+   ===================================================================== */
+:root{
+  --brand:#0b3d91;            /* color principal: botones y acentos */
+  --brand-contrast:#ffffff;   /* texto sobre el color principal */
+  --brand-soft:#dbe6fb;       /* fondo suave de lo seleccionado */
+  --page-bg:#e9eef7;          /* fondo de la página */
+  --panel-bg:#ffffff;         /* fondo de las tarjetas y del contenido */
+  --text:#000000;
+  --text-muted:#262626;
+  --line:#0b1f4d;             /* bordes (gruesos a propósito, se ven mejor) */
+  --radius:1rem;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}

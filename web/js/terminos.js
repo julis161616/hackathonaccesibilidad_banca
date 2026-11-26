@@ -1,0 +1,62 @@
+/* terminos.js · términos legales del precheck con doble confirmación.
+ * Cada término tiene:
+ *   cl   texto del contrato
+ *   alt  explicación alternativa escrita a mano, con ejemplo en euros (no generada)
+ *   ac   frase de acuerdo con la cifra exacta
+ * Modo rápido (S.demo): agrupa en 2 confirmaciones.
+ */
+(function(){
+  'use strict';
+  var PA = window.PA, eur = PA.eur, pct = PA.pct;
+
+  PA.terms = function(){
+    var S=PA.S, k=PA.calc(), P=S.prod;
+    var anios=(k.n%12===0) ? (' (' + (k.n/12) + (k.n/12===1?' año':' años') + ')') : '';
+    var T = {
+      cuota:{id:'cuota', nombre:'Cuota mensual',
+        cl:'El Prestatario abonará cuotas mensuales constantes de '+eur(k.c)+' euros.',
+        alt:'Cada mes el banco te cobrará '+eur(k.c)+' euros de tu cuenta. Siempre es la misma cantidad.',
+        ac:'Confirmas que pagarás '+eur(k.c)+' € al mes.'},
+      ncuotas:{id:'ncuotas', nombre:'Número de cuotas',
+        cl:'El préstamo se amortizará en '+k.n+' cuotas mensuales.',
+        alt:'Pagarás durante '+k.n+' meses'+anios+'. Una cuota cada mes.',
+        ac:'Confirmas que pagarás '+k.n+' cuotas, una cada mes.'},
+      total:{id:'total', nombre:'Coste total',
+        cl:'El importe total adeudado, con los intereses, es de '+eur(k.tot)+' euros.',
+        alt:'Pides '+eur(S.imp)+' € y devolverás '+eur(k.tot)+' €. La diferencia, '+eur(k.int)+' €, son los intereses.',
+        ac:'Confirmas que devolverás '+eur(k.tot)+' € en total.'},
+      tae:{id:'tae', nombre:'TAE',
+        cl:'La Tasa Anual Equivalente (TAE) es del '+pct(k.tae)+' %, con un tipo de interés nominal fijo del '+pct(P.tin)+' %.',
+        alt:'La TAE es lo que cuesta el préstamo en un año, en porcentaje. Sirve para comparar con otros préstamos. Aquí es el '+pct(k.tae)+' %.',
+        ac:'Confirmas una TAE del '+pct(k.tae)+' %.'},
+      demora:{id:'demora', nombre:'Interés de demora',
+        cl:'Si no se paga una cuota a su vencimiento, se devengará un interés de demora del '+pct(k.dem)+' % anual sobre la cantidad vencida y no pagada.',
+        alt:'Si te retrasas con una cuota, pagas un interés extra solo por lo que debes. Cuanto antes pagues, menos pagas de más.',
+        ac:'Confirmas que, si te retrasas, se aplica un interés extra del '+pct(k.dem)+' % anual sobre lo que debes.'},
+      desist:{id:'desist', nombre:'Derecho de desistimiento',
+        cl:'El Prestatario podrá desistir del contrato en el plazo de 14 días naturales desde su firma, sin indicar los motivos.',
+        alt:'Después de firmar tienes 14 días para arrepentirte y deshacer el préstamo, sin dar explicaciones.',
+        ac:'Confirmas que puedes echarte atrás durante 14 días.'},
+      reemb:{id:'reemb', nombre:'Reembolso anticipado',
+        cl:'El Prestatario podrá reembolsar total o parcialmente el préstamo antes del vencimiento. En este ejemplo, sin comisión.',
+        alt:'Si un día tienes dinero de sobra, puedes devolver todo el préstamo o una parte antes de tiempo, y pagarás menos intereses.',
+        ac:'Confirmas que puedes devolver el préstamo antes de tiempo.'}
+    };
+    if(S.demo){
+      return [
+        {id:'g1', nombre:'Cuota y plazo',
+         cl:T.cuota.cl+' '+T.ncuotas.cl,
+         alt:'Cada mes el banco te cobrará '+eur(k.c)+' euros, durante '+k.n+' meses'+anios+'.',
+         ac:'Confirmas que pagarás '+eur(k.c)+' € al mes durante '+k.n+' meses.'},
+        T.total
+      ];
+    }
+    return [T.cuota,T.ncuotas,T.total,T.tae,T.demora,T.desist,T.reemb];
+  };
+
+  PA.termName = function(id){
+    var L=PA.terms();
+    for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i].nombre;
+    return id;
+  };
+})();
