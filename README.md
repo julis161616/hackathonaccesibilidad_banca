@@ -45,20 +45,25 @@ Además, el marco normativo empuja en esa dirección (ver [Fuentes](#-fuentes)):
 Un **middleware** se coloca entre el banco y la persona: toma el proceso de contratación del banco y lo presenta en un modo accesible: una decisión por pantalla, lenguaje claro, resumen antes del contrato, voz a un botón y un salto fácil del ordenador al móvil con NaviLens.
 
 <p align="center">
-  <img src="assets/flujo.svg" alt="Flujo en cinco pasos: 1 cantidad y plazo, 2 resumen en claro, 3 contrato y aceptar, 4 salto al móvil, 5 firma." width="100%">
+  <img src="assets/flujo.svg" alt="Flujo del prototipo: preferencias, catálogo, importe y plazo, precheck de cada término, revisión, resumen, salto al móvil y firma." width="100%">
 </p>
 
 La frase que queremos poder decir al final:
 
 > *«Lo he hecho yo. He entendido lo que necesitaba entender. Sé qué he contratado. Sentí seguridad tomando mi decisión.»*
 
-### Flujo (5 pasos en ordenador, 4 en móvil)
+### Flujo del prototipo
 
-1. **Cantidad y plazo**, con comparador de 36, 48 y 60 meses.
-2. **Resumen en lenguaje claro**, antes del contrato.
-3. **Contrato completo**, con el "En claro" de cada cláusula.
-4. **Continuar en el móvil** (solo en ordenador): código NaviLens, código de 6 dígitos que lee el lector de pantalla y QR para la demo.
-5. **Firma**, y pantalla final "Lo has hecho tú".
+1. **Preferencias**: "Letra grande y voz" o "Modo estándar". No se pregunta por ninguna discapacidad.
+2. **Catálogo**: tres préstamos ficticios (personal, coche, reforma).
+3. **Importe y plazo**: botones +/− de 500 €, plazos de 24 a 72 meses y cuota grande que se actualiza al momento.
+4. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado.
+5. **Revisión**: estado de cada término. No se puede firmar con ninguno pendiente.
+6. **Resumen en lenguaje claro**, con el aviso de que el documento legal es el contrato original.
+7. **Continuar en el móvil** (solo en ordenador): NaviLens (marcador), QR para la demo y código de 6 dígitos que lee el lector de pantalla. Hay salida "Terminar en este ordenador".
+8. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
+
+**Modo rápido** (casilla en la primera pantalla o `#demo` en la URL): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo de 4:30.
 
 ### Decisiones de accesibilidad
 
@@ -81,7 +86,7 @@ prototipo/
 assets/        Animaciones (SVG) de este README
 ```
 
-Abre `prototipo/index.html` en el navegador. En un móvil se ve con 4 pasos; en un ordenador, con 5.
+Abre `prototipo/index.html` en el navegador. En un móvil se omite el paso de salto al móvil; en un ordenador aparece. Para saltar directo a la revisión (como si llegaras desde el móvil) añade `#revision` a la URL.
 
 > Todos los datos de la demo son inventados. No es un banco real ni un contrato real.
 
