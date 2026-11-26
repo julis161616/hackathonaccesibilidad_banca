@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290">
+<title>Préstamo accesible</title>
+<desc>Banner animado: un móvil que lee un código NaviLens con ondas y una voz que lo dice en alto.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a40"/><stop offset="1" stop-color="#0b3d91"/></linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <clipPath id="round"><rect width="900" height="290" rx="24"/></clipPath>
+  
+</defs>
+<style>
+  text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .fu{animation:fu .9s ease-out both}
+  @keyframes fu{from{opacity:0;transform:translateY(14px)}}
+  .fi{animation:fi 1s ease-out both}
+  @keyframes fi{from{opacity:0}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+  .g1{animation:d1 14s ease-in-out infinite alternate}
+  .g2{animation:d2 16s ease-in-out infinite alternate}
+  @keyframes d1{to{transform:translate(120px,40px)}}
+  @keyframes d2{to{transform:translate(-140px,-30px)}}
+  .ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+  .cell{animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+  .bar{transform-box:fill-box;transform-origin:center;animation:wave 1s ease-in-out infinite alternate}
+  @keyframes wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+  .under{transform-box:fill-box;transform-origin:left;animation:grow 1.2s .5s ease-out both}
+  @keyframes grow{from{transform:scaleX(0)}}
+</style>
+<g clip-path="url(#round)">
+<rect width="900" height="290" fill="url(#bg)"/>
+
+<circle class="g1" cx="120" cy="50" r="130" fill="#3b82f6" opacity=".35" filter="url(#blur)"/>
+<circle class="g2" cx="800" cy="250" r="140" fill="#ffe600" opacity=".16" filter="url(#blur)"/>
+<circle class="ring" cx="740" cy="140" r="46" fill="none" stroke="#ffe600" stroke-width="3" opacity=".35" style="animation-delay:0s"/>
+<circle class="ring" cx="740" cy="140" r="46" fill="none" stroke="#ffe600" stroke-width="3" opacity=".35" style="animation-delay:1s"/>
+<circle class="ring" cx="740" cy="140" r="46" fill="none" stroke="#ffe600" stroke-width="3" opacity=".35" style="animation-delay:2s"/>
+
+<rect x="700" y="62" width="80" height="156" rx="16" fill="#071a40" stroke="#ffffff" stroke-width="3"/>
+<rect x="728" y="70" width="24" height="5" rx="2.5" fill="#ffffff" opacity=".6"/>
+<rect class="cell" x="709" y="108" width="10" height="10" rx="2" fill="#ffe600" style="animation-delay:0.0s"/>
+<rect class="cell" x="735" y="108" width="10" height="10" rx="2" fill="#60a5fa" style="animation-delay:0.7s"/>
+<rect class="cell" x="748" y="108" width="10" height="10" rx="2" fill="#f472b6" style="animation-delay:1.0499999999999998s"/>
+<rect class="cell" x="722" y="121" width="10" height="10" rx="2" fill="#ffffff" style="animation-delay:2.0999999999999996s"/>
+<rect class="cell" x="735" y="121" width="10" height="10" rx="2" fill="#60a5fa" style="animation-delay:0.0s"/>
+<rect class="cell" x="761" y="121" width="10" height="10" rx="2" fill="#34d399" style="animation-delay:0.7s"/>
+<rect class="cell" x="709" y="134" width="10" height="10" rx="2" fill="#ffe600" style="animation-delay:1.0499999999999998s"/>
+<rect class="cell" x="722" y="134" width="10" height="10" rx="2" fill="#ffffff" style="animation-delay:1.4s"/>
+<rect class="cell" x="748" y="134" width="10" height="10" rx="2" fill="#f472b6" style="animation-delay:2.0999999999999996s"/>
+<rect class="cell" x="709" y="147" width="10" height="10" rx="2" fill="#ffe600" style="animation-delay:0.35s"/>
+<rect class="cell" x="748" y="147" width="10" height="10" rx="2" fill="#f472b6" style="animation-delay:1.4s"/>
+<rect class="cell" x="761" y="147" width="10" height="10" rx="2" fill="#34d399" style="animation-delay:1.75s"/>
+<rect class="cell" x="722" y="160" width="10" height="10" rx="2" fill="#ffffff" style="animation-delay:0.0s"/>
+<rect class="cell" x="735" y="160" width="10" height="10" rx="2" fill="#60a5fa" style="animation-delay:0.35s"/>
+<rect class="cell" x="748" y="160" width="10" height="10" rx="2" fill="#f472b6" style="animation-delay:0.7s"/>
+<rect class="bar" x="724" y="182" width="6" height="22" rx="3" fill="#ffe600" style="animation-delay:0.0s"/>
+<rect class="bar" x="737" y="182" width="6" height="22" rx="3" fill="#ffe600" style="animation-delay:0.25s"/>
+<rect class="bar" x="750" y="182" width="6" height="22" rx="3" fill="#ffe600" style="animation-delay:0.5s"/>
+
+<text class="fu" x="48" y="62" font-size="15" font-weight="700" letter-spacing="3" fill="#ffe600">RETO BANCA · NAVILENS</text>
+<text class="fu" style="animation-delay:.2s" x="48" y="130" font-size="54" font-weight="800" fill="#ffffff">Préstamo accesible</text>
+<rect class="under" x="48" y="144" width="440" height="6" rx="3" fill="#ffe600"/>
+<text class="fu" style="animation-delay:.5s" x="48" y="186" font-size="21" fill="#e6eeff">Contratar un préstamo sin pedir ayuda,</text>
+<text class="fu" style="animation-delay:.6s" x="48" y="214" font-size="21" fill="#e6eeff">entendiendo cada paso.</text>
+<text class="fi" style="animation-delay:1.2s" x="48" y="258" font-size="16" font-weight="700" fill="#ffe600">Una propuesta para Banco Sabadell</text>
+
+</g>
+</svg>

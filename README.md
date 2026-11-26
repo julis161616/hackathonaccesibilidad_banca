@@ -1,0 +1,164 @@
+<!--
+  ANTES DE SUBIR: busca y sustituye en este archivo
+    TU_USUARIO/prestamo-accesible   →  tu usuario de GitHub y el nombre real del repositorio
+    USUARIO_1, USUARIO_2 ...        →  los usuarios de GitHub de cada persona del equipo
+-->
+
+<p align="center">
+  <img src="assets/hero.svg" alt="Préstamo accesible. Reto Banca con NaviLens. Contratar un préstamo sin pedir ayuda, entendiendo cada paso. Una propuesta para Banco Sabadell." width="100%">
+</p>
+
+<p align="center">
+  <img alt="Hackathon de Tecnologías Accesibles e Inclusivas" src="https://img.shields.io/badge/Hackathon-Accesibilidad%20e%20inclusi%C3%B3n-0b3d91?style=for-the-badge">
+  <img alt="Reto Banca con NaviLens" src="https://img.shields.io/badge/Reto-Banca%20%C2%B7%20NaviLens-ffe600?style=for-the-badge&labelColor=000000">
+  <img alt="Datos inventados, banco ficticio" src="https://img.shields.io/badge/Demo-banco%20ficticio-555555?style=for-the-badge">
+</p>
+
+> **Que una persona con baja visión o ciega pueda contratar un préstamo de principio a fin, ella sola, entendiendo lo que firma y sintiéndose segura.**
+
+---
+
+## 🎯 Por qué esta propuesta, y por qué para Banco Sabadell
+
+<p align="center">
+  <img src="assets/contexto.svg" alt="Línea de tiempo. 28 de junio de 2025: la Ley 11/2023 obliga a que los contratos bancarios no superen el nivel B2. Banco Sabadell: primera entidad en desplegar códigos NaviLens en oficinas y cajeros accesibles. 20 de noviembre de 2026: la Directiva 2023/2225 de crédito al consumo es aplicable y la ley española está en trámite. Este proyecto: contratar un préstamo sin ayuda, de la web al móvil, con NaviLens." width="100%">
+</p>
+
+Poder **abrir la puerta** de un canal digital (que funcione el lector de pantalla, que se vean los contrastes) no basta: hace falta que la persona pueda **cruzarla sola**, entendiendo lo que hace y decidiendo por sí misma. Eso es la inclusividad, y ahí todavía falla la contratación de productos financieros.
+
+Cuando el proceso no está bien diseñado, la persona con discapacidad visual acaba:
+
+- necesitando que alguien se siente a su lado,
+- firmando sin entender del todo lo que firma, o
+- abandonando porque no se fía.
+
+Y pierde autonomía sobre sus propias decisiones financieras.
+
+**Banco Sabadell ya dio el primer paso:** fue la primera entidad en desplegar códigos NaviLens en sus oficinas y cajeros accesibles, para que sus clientes con discapacidad visual se muevan con más autonomía. Nuestra propuesta es el **siguiente tramo del mismo camino**: que esa autonomía no se acabe en la puerta de la oficina y llegue hasta la firma de un contrato desde el móvil o el ordenador.
+
+Además, el marco normativo empuja en esa dirección (ver [Fuentes](#-fuentes)): la Ley 11/2023 ya exige que los contratos y la documentación bancaria no superen el nivel B2, y la nueva directiva europea de crédito al consumo ya es aplicable.
+
+---
+
+## 💡 La idea
+
+Un **middleware** se coloca entre el banco y la persona: toma el proceso de contratación del banco y lo presenta en un modo accesible: una decisión por pantalla, lenguaje claro, resumen antes del contrato, voz a un botón y un salto fácil del ordenador al móvil con NaviLens.
+
+<p align="center">
+  <img src="assets/flujo.svg" alt="Flujo en cinco pasos: 1 cantidad y plazo, 2 resumen en claro, 3 contrato y aceptar, 4 salto al móvil, 5 firma." width="100%">
+</p>
+
+La frase que queremos poder decir al final:
+
+> *«Lo he hecho yo. He entendido lo que necesitaba entender. Sé qué he contratado. Sentí seguridad tomando mi decisión.»*
+
+### Flujo (5 pasos en ordenador, 4 en móvil)
+
+1. **Cantidad y plazo**, con comparador de 36, 48 y 60 meses.
+2. **Resumen en lenguaje claro**, antes del contrato.
+3. **Contrato completo**, con el "En claro" de cada cláusula.
+4. **Continuar en el móvil** (solo en ordenador): código NaviLens, código de 6 dígitos que lee el lector de pantalla y QR para la demo.
+5. **Firma**, y pantalla final "Lo has hecho tú".
+
+### Decisiones de accesibilidad
+
+- Letra grande por defecto, respetando el tamaño de letra del navegador.
+- Contraste alto automático si el sistema está en modo oscuro o pide contraste alto.
+- "Paso X de Y" dentro del título de cada pantalla, para que lo lea el lector de pantalla.
+- Botones "Atrás" y "Escuchar" siempre en el mismo sitio.
+- La voz solo se activa al pulsar el botón (nunca sola).
+- Nada depende de ver la pantalla: el salto al móvil ofrece código NaviLens y código hablado.
+- Las animaciones de este README respetan `prefers-reduced-motion`.
+
+---
+
+## 🚀 Probarlo
+
+```
+prototipo/
+  index.html   Prototipo navegable (HTML + JavaScript, sin dependencias)
+  theme.css    Tema: colores, tipografía, bordes
+assets/        Animaciones (SVG) de este README
+```
+
+Abre `prototipo/index.html` en el navegador. En un móvil se ve con 4 pasos; en un ordenador, con 5.
+
+> Todos los datos de la demo son inventados. No es un banco real ni un contrato real.
+
+### 🎨 Tema y marca
+
+Todo el aspecto sale de `prototipo/theme.css`. Ahora lleva un estilo bancario neutro con "Banco Ejemplo". Si la organización facilita la guía de marca de un banco y confirma que se puede usar en la propuesta, se cambian los valores allí (y el logo de la cabecera de `index.html`). Comprobad el contraste después de cambiar colores. El modo de contraste alto no depende del tema.
+
+---
+
+## 👥 Equipo
+
+Los contribuidores se leen **automáticamente** del historial de GitHub: cada persona que haga *commits* aparecerá aquí con su foto.
+
+<p align="center">
+  <a href="https://github.com/TU_USUARIO/prestamo-accesible/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=TU_USUARIO/prestamo-accesible" alt="Foto de cada contribuidor del proyecto" />
+  </a>
+</p>
+
+> El servicio de avatares solo funciona con repositorios **públicos**. Si el repositorio es privado, usad la tabla de abajo.
+
+### Quién hace qué
+
+<table align="center">
+  <tr>
+    <td align="center" width="170">
+      <a href="https://github.com/USUARIO_1">
+        <img src="https://github.com/USUARIO_1.png?size=120" width="110" alt="Foto de perfil de USUARIO_1"><br>
+        <sub><b>Nombre 1</b></sub>
+      </a><br>
+      <sub>Diseño web</sub>
+    </td>
+    <td align="center" width="170">
+      <a href="https://github.com/USUARIO_2">
+        <img src="https://github.com/USUARIO_2.png?size=120" width="110" alt="Foto de perfil de USUARIO_2"><br>
+        <sub><b>Nombre 2</b></sub>
+      </a><br>
+      <sub>Funcionalidades por perfil de usuario</sub>
+    </td>
+    <td align="center" width="170">
+      <a href="https://github.com/USUARIO_3">
+        <img src="https://github.com/USUARIO_3.png?size=120" width="110" alt="Foto de perfil de USUARIO_3"><br>
+        <sub><b>Nombre 3</b></sub>
+      </a><br>
+      <sub>Rol</sub>
+    </td>
+    <td align="center" width="170">
+      <a href="https://github.com/USUARIO_4">
+        <img src="https://github.com/USUARIO_4.png?size=120" width="110" alt="Foto de perfil de USUARIO_4"><br>
+        <sub><b>Nombre 4</b></sub>
+      </a><br>
+      <sub>Rol</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## ✅ Pendiente
+
+- [ ] Preguntar a NaviLens si un código puede llevar un enlace distinto por sesión (o si son fijos)
+- [ ] Comprobar que el QR se dibuja (usa una librería de cdnjs)
+- [ ] Probar con lector de pantalla real (VoiceOver, TalkBack, NVDA)
+- [ ] Probar con una persona con baja visión o ciega
+- [ ] Definir los perfiles de usuario (baja visión / ciego) y sus diferencias
+- [ ] Confirmar criterios de evaluación, formato de entrega y duración del pitch
+- [ ] Pedir la guía de marca del banco y su permiso de uso
+- [ ] Preparar el pitch y el guion de la demo
+
+## 🤝 Cómo trabajamos
+
+- Una rama por persona (`diseno`, `funcionalidades`...) y *pull request* a `main`.
+- Repartid archivos para no pisaros: diseño en `theme.css` y estilos; funcionalidades en el JavaScript.
+- Commits pequeños y con mensaje claro.
+
+## 📚 Fuentes
+
+- [La accesibilidad, otro de los conceptos que llegan a los servicios financieros](https://finreg360.com/la-accesibilidad-otro-de-los-conceptos-que-llegan-a-los-servicios-financieros/) (finReg360): entrada en vigor de la Ley 11/2023 y requisito de nivel B2.
+- [Banco Sabadell, primera entidad en incorporar los códigos NaviLens para unas oficinas accesibles](https://alicanteplaza.es/alicanteplaza/tierra-de-empresas-alicante/banco-sabadell-primera-entidad-en-incorporar-los-codigos-navilens-para-unas-oficinas-accesibles) (Alicante Plaza).
+- [Bruselas da dos meses a España para adaptar el crédito al consumo](https://www.economistjurist.es/?p=255650) (Economist & Jurist): aplicación de la Directiva (UE) 2023/2225 desde el 20 de noviembre de 2026 y estado de la transposición en España. **Comprobar el estado actual antes del pitch.**

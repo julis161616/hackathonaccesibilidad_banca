@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo accesible · prototipo v3</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* Colores y tipografía: ver theme.css. Aquí solo se enlazan. */
+  /* La letra grande es el valor por defecto y respeta el tamaño de letra del navegador/sistema (175% = 28 px). */
+  :root{
+    --page:var(--page-bg); --panel:var(--panel-bg);
+    --fg:var(--text); --muted:var(--text-muted); --card:#f1f4fa;
+    --btn:var(--brand); --btnfg:var(--brand-contrast); --soft:var(--brand-soft);
+    --focus:#ff8a00; --demobg:#fff0a3; --demofg:#000;
+  }
+  /* Contraste alto automático si el sistema lo pide o está en modo oscuro.
+     Esto NO depende del tema de marca: la accesibilidad va primero. */
+  body.hc{
+    --page:#000000; --panel:#000000; --fg:#ffe600; --muted:#ffffff; --card:#111111; --line:#ffe600;
+    --btn:#ffe600; --btnfg:#000000; --soft:#262600; --focus:#00e5ff;
+    --demobg:#ffffff; --demofg:#000;
+  }
+  html{font-size:175%;-webkit-text-size-adjust:100%}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--fg);overflow-wrap:anywhere;
+    font-family:var(--font);line-height:1.45}
+  .app{max-width:34rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .demo{margin:0;padding:.35rem 1rem;background:var(--demobg);color:var(--demofg);
+    font-weight:700;font-size:.8rem;text-align:center}
+  .brandbar{display:flex;align-items:center;gap:.6rem;padding:.45rem 1rem;background:var(--panel);
+    border-bottom:3px solid var(--line)}
+  .logo-mark{flex:none;width:2.2rem;height:2.2rem;border-radius:.7rem;background:var(--btn);color:var(--btnfg);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+  .logo-name{font-weight:800;font-size:1.05rem;line-height:1.1}
+  .logo-sub{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
+  .step{margin:.5rem 1rem 0;font-weight:700;font-size:1rem;color:var(--muted)}
+  main{flex:1;margin:.5rem 1rem 1rem;padding:1rem;background:var(--panel);
+    border:3px solid var(--line);border-radius:var(--radius)}
+  h1{font-size:1.35rem;line-height:1.2;margin:.2rem 0 1rem}
+  h1:focus{outline:none}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lead{margin:0 0 1rem;color:var(--muted)}
+  button{font:inherit}
+  button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:5px solid var(--focus);outline-offset:3px}
+  .choice{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;
+    padding:.8rem 1rem;margin:0 0 .6rem;min-height:3rem;border:3px solid var(--line);border-radius:1rem;
+    background:var(--card);color:var(--fg);cursor:pointer}
+  .choice .t{display:block;font-weight:800;font-size:1.15rem}
+  .choice .d{display:block;font-size:1rem;color:var(--muted)}
+  .choice.sel{border-width:6px;padding:calc(.8rem - 3px) calc(1rem - 3px);background:var(--soft)}
+  .choice input{width:1.6rem;height:1.6rem;margin:.2rem 0 0;flex:none;accent-color:var(--btn)}
+  .choice .cu{display:block;font-weight:800;font-size:1.2rem}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  legend,.lab{font-weight:700;font-size:1.1rem;margin:0 0 .6rem;padding:0}
+  .grp{margin:0 0 1.2rem}
+  .stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+  .stepper output{grid-column:1 / -1;order:-1;text-align:center;font-weight:800;font-size:1.8rem;line-height:1.1}
+  .sq{width:100%;min-height:3rem;border:3px solid var(--line);border-radius:1rem;
+    background:var(--card);color:var(--fg);font-size:2rem;font-weight:800;cursor:pointer}
+  .sq:disabled{opacity:.4;cursor:default}
+  .fact{border:3px solid var(--line);border-left:12px solid var(--btn);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 .7rem;background:var(--card)}
+  .fact .k{display:block;font-size:1rem;color:var(--muted);font-weight:700}
+  .fact .v{display:block;font-size:1.6rem;font-weight:800;line-height:1.2}
+  .fact .s{display:block;font-size:1rem}
+  details{border:3px solid var(--line);border-radius:1rem;margin:0 0 .7rem;background:var(--card)}
+  summary{padding:.6rem .9rem;font-weight:800;cursor:pointer;min-height:2.8rem}
+  details .in{padding:0 1rem 1rem}
+  .legal{margin:0 0 .7rem;color:var(--muted);font-size:.95rem}
+  .plain{margin:0;font-weight:600}
+  .note{font-size:.95rem;color:var(--muted);margin:.8rem 0 0}
+  .qr{background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem;text-align:center;color:#000}
+  .qr svg{display:block;width:100%;max-width:12rem;height:auto;margin:0 auto}
+  .qr .big{font-size:1.6rem;font-weight:800;margin:.6rem 0}
+  .navi{border:3px dashed var(--line);border-radius:1rem;padding:1rem;margin:0 0 .9rem;text-align:center;font-weight:800;font-size:1.15rem}
+  input.code{width:100%;min-height:2.8rem;padding:.5rem .8rem;font:inherit;font-size:1.4rem;font-weight:800;
+    letter-spacing:.15em;border:3px solid var(--line);border-radius:.8rem;background:var(--panel);color:var(--fg)}
+  .big-ok{font-size:1.2rem;font-weight:700}
+  .bar{position:sticky;bottom:0;background:var(--panel);border-top:3px solid var(--line);
+    padding:.5rem 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .bar .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.4rem}
+  .primary,.secondary{min-height:2.8rem;width:100%;border-radius:var(--radius);font-weight:800;font-size:1rem;cursor:pointer;
+    border:3px solid var(--line);padding:.3rem .6rem;overflow-wrap:break-word}
+  .secondary{font-size:.95rem}
+  .primary{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+  body.hc .primary{border-color:#fff}
+  .secondary{background:transparent;color:var(--fg)}
+  .secondary:disabled{opacity:.4;cursor:default}
+  .msg{margin:0;font-size:.95rem;font-weight:600}
+  .msg:empty{display:none}
+  [hidden]{display:none!important}
+  @media (max-height:480px){.bar{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+  <p class="demo" role="note">Demostración · banco ficticio · datos inventados</p>
+  <!-- LOGO: cambiad estas dos líneas (o poned una imagen con alt) al aplicar la identidad del banco -->
+  <header class="brandbar">
+    <span class="logo-mark" aria-hidden="true">BE</span>
+    <span class="logo-name">Banco Ejemplo<span class="logo-sub">Préstamos</span></span>
+  </header>
+  <p id="steptxt" class="step" aria-hidden="true"></p>
+
+  <main id="main"></main>
+
+  <footer class="bar">
+    <p id="msg" class="msg" role="status"></p>
+    <button id="next" type="button" class="primary">Continuar</button>
+    <div class="row">
+      <button id="back" type="button" class="secondary">Atrás</button>
+      <button id="listen" type="button" class="secondary" aria-label="Escuchar esta pantalla">Escuchar</button>
+    </div>
+  </footer>
+</div>
+
+<noscript><p style="padding:1rem">Este prototipo necesita JavaScript.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Datos y cálculo ---------- */
+  var TIN = 7;                  // % anual fijo (dato de ejemplo)
+  var DEMO_PRESELECT = true;    // plazo 48 ya marcado solo para la demo de 1 minuto
+  var CODE = '482913';          // código del salto al móvil (simulado)
+
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function pay(C,n){ var i=TIN/1200, f=Math.pow(1+i,n); return C*i*f/(f-1); }
+  function cents(n){ return n.toFixed(2).replace('.',','); }
+  function tae(){ return ((Math.pow(1+TIN/1200,12)-1)*100).toFixed(2).replace('.',','); }
+  function digits(s){ return s.split('').join(' '); }
+
+  var S = { imp:8000, plazo: DEMO_PRESELECT ? 48 : null, step:'importe', fromMobile:false };
+
+  /* ---------- Referencias ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var main=$('main'), nextB=$('next'), backB=$('back'), listenB=$('listen'), msg=$('msg'), bar=document.querySelector('.bar');
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+  var desktop = function(){ return window.matchMedia('(min-width:768px)').matches; };
+  function order(){ return ['importe','resumen','contrato'].concat(desktop()?['movil']:[],['firma']); }
+
+  // Si la barra inferior ocupa demasiado (zoom muy alto), deja de ser fija.
+  function fitBar(){ bar.style.position=''; if(bar.offsetHeight > window.innerHeight*0.4) bar.style.position='static'; }
+
+  // Contraste alto automático: lo pide el sistema o está en modo oscuro.
+  var mqC=window.matchMedia('(prefers-contrast: more)'), mqD=window.matchMedia('(prefers-color-scheme: dark)');
+  function autoTheme(){ document.body.classList.toggle('hc', mqC.matches || mqD.matches); }
+  try{ mqC.addEventListener('change',autoTheme); mqD.addEventListener('change',autoTheme); }catch(e){}
+
+  /* ---------- Pantallas ---------- */
+  var SCREENS = {
+    importe:{
+      h:'¿Cuánto necesitas y en cuánto tiempo?', next:'Continuar',
+      canNext:function(){ return !!S.plazo; },
+      html:function(){ return ''
+        +'<p class="lead">Préstamo personal</p>'
+        +'<div class="grp"><p class="lab" id="implab">¿Cuánto dinero necesitas?</p>'
+        +'<div class="stepper">'
+        +'<button type="button" class="sq" id="impDown" data-act="imp" data-d="-500" aria-label="500 euros menos">−</button>'
+        +'<output id="imp" aria-live="polite" aria-labelledby="implab"></output>'
+        +'<button type="button" class="sq" id="impUp" data-act="imp" data-d="500" aria-label="500 euros más">+</button>'
+        +'</div></div>'
+        +'<fieldset class="grp"><legend>¿En cuántos meses lo pagas?</legend>'
+        +[36,48,60].map(function(n){
+          return '<label class="choice plz" id="lb'+n+'"><input type="radio" name="plazo" value="'+n+'">'
+            +'<span><span class="t">'+n+' meses</span><span class="cu" id="cu'+n+'"></span><span class="d" id="in'+n+'"></span></span></label>'; }).join('')
+        +'</fieldset>'; },
+      after:function(){ updateImporte(); }
+    },
+    resumen:{
+      h:'Esto es lo que vas a contratar', next:'Lo he entendido',
+      html:function(){
+        var c=pay(S.imp,S.plazo), tot=c*S.plazo, int=tot-S.imp;
+        return ''
+        +'<p class="lead">Resumen en lenguaje claro. El contrato completo viene a continuación.</p>'
+        +'<div class="fact"><span class="k">Recibes</span><span class="v">'+fmt(S.imp)+' euros</span></div>'
+        +'<div class="fact"><span class="k">Pagas cada mes</span><span class="v">unos '+fmt(c)+' euros</span><span class="s">durante '+S.plazo+' meses</span></div>'
+        +'<div class="fact"><span class="k">En total pagas</span><span class="v">unos '+fmt(tot)+' euros</span><span class="s">De ellos, '+fmt(int)+' euros son intereses</span></div>'
+        +'<div class="fact"><span class="k">Si te retrasas</span><span class="s">Se cobra un interés extra solo sobre lo que debes y no has pagado.</span></div>'; }
+    },
+    contrato:{
+      h:'Este es el contrato completo', next:'Acepto el contrato',
+      clauses:function(){
+        var c=pay(S.imp,S.plazo), tot=c*S.plazo, int=tot-S.imp;
+        return [
+          ['1. Importe y cuota',
+           'El Banco concede al Prestatario un préstamo de '+fmt(S.imp)+' euros, que se amortizará mediante '+S.plazo+' cuotas mensuales constantes de '+cents(c)+' euros.',
+           'Te prestan '+fmt(S.imp)+' euros y los devuelves en '+S.plazo+' pagos iguales de unos '+fmt(c)+' euros.'],
+          ['2. Intereses',
+           'El tipo de interés nominal anual es fijo y del '+TIN+' %. La TAE es del '+tae()+' %, sin comisiones.',
+           'El interés no cambia mientras dure el préstamo y no hay comisiones. En total pagas '+fmt(int)+' euros de intereses.'],
+          ['3. Retraso en el pago',
+           'En caso de impago de una cuota, se devengará un interés de demora sobre la cantidad vencida y no pagada (en este ejemplo, el '+(TIN+2)+' % anual).',
+           'Si te retrasas, pagas un interés extra solo sobre lo que debes y no has pagado.'],
+          ['4. Derecho a echarte atrás',
+           'El Prestatario podrá desistir del contrato en el plazo de 14 días naturales desde su firma, sin indicar los motivos.',
+           'Puedes echarte atrás durante 14 días, sin dar explicaciones.']
+        ]; },
+      html:function(){
+        return '<p class="lead">Lo escribe el banco. Cada apartado tiene su resumen en claro.</p>'
+        + SCREENS.contrato.clauses().map(function(k){
+            return '<details><summary>'+k[0]+'</summary><div class="in"><p class="legal">'+k[1]+'</p><p class="plain">En claro: '+k[2]+'</p></div></details>'; }).join('')
+        +'<p class="note">Texto de ejemplo para la demo. No es un contrato real.</p>'; },
+      speak:function(){
+        return 'Este es el contrato completo. '+SCREENS.contrato.clauses().map(function(k){ return k[0]+'. '+k[1]+' En claro: '+k[2]; }).join(' '); }
+    },
+    movil:{
+      h:'Sigue en tu móvil', next:'Ya estoy en el móvil',
+      html:function(){ return ''
+        +'<p class="lead">Abre la app NaviLens en tu móvil y apúntala hacia la pantalla. Lee el código de lejos, sin encuadrar, y te lo dice en voz alta.</p>'
+        +'<div class="navi">Aquí irá el código NaviLens</div>'
+        +'<div class="fact"><span class="k">¿Prefieres escribirlo? Código para el móvil</span>'
+        +'<span class="v"><span aria-hidden="true">'+CODE.slice(0,3)+' '+CODE.slice(3)+'</span><span class="vh">'+digits(CODE)+'</span></span></div>'
+        +'<details><summary>Código QR (para la demo)</summary><div class="in"><div class="qr" id="qrbox"></div></div></details>'; },
+      after:function(){ drawQR(); },
+      speak:function(){ return 'Sigue en tu móvil. Abre la app NaviLens en tu móvil y apúntala hacia la pantalla. Si prefieres escribirlo, el código para el móvil es '+digits(CODE)+'.'; }
+    },
+    firma:{
+      h:'Antes de firmar', next:'Firmar con huella',
+      html:function(){
+        var c=pay(S.imp,S.plazo);
+        return (S.fromMobile?'<p class="note" style="margin:0 0 1rem">Has continuado en el móvil. Tu solicitud sigue donde la dejaste.</p>':'')
+        +'<div class="fact"><span class="k">Vas a firmar</span><span class="v">'+fmt(S.imp)+' euros</span><span class="s">Pagarás unos '+fmt(c)+' euros al mes durante '+S.plazo+' meses.</span></div>'
+        +'<div class="grp"><label class="lab" for="code">Código de confirmación por SMS (simulado)</label>'
+        +'<input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" value="'+'731 906'+'">'
+        +'<p class="note">En el móvil se rellena solo. La firma con huella es simulada.</p></div>'; }
+    },
+    fin:{
+      h:'Lo has hecho tú', next:'Empezar de nuevo', noBack:true,
+      html:function(){
+        var c=pay(S.imp,S.plazo);
+        return ''
+        +'<p class="big-ok">Has contratado un préstamo personal de '+fmt(S.imp)+' euros. Pagarás unos '+fmt(c)+' euros al mes durante '+S.plazo+' meses.</p>'
+        +'<div class="fact"><span class="k">Puedes echarte atrás</span><span class="v">14 días</span><span class="s">Sin dar explicaciones.</span></div>'
+        +'<div class="fact"><span class="k">Recibirás</span><span class="s">El contrato completo y el resumen en claro. En esta demo no se envía nada.</span></div>'; }
+    }
+  };
+
+  /* ---------- Render ---------- */
+  function render(focus){
+    if(synth){ try{ synth.cancel(); }catch(e){} }
+    setListen(false); msg.textContent='';
+    var ord=order();
+    if(S.step==='movil' && !desktop()) S.step='firma';
+    var sc=SCREENS[S.step], idx=ord.indexOf(S.step), total=ord.length;
+    var stepTxt = (S.step==='fin') ? 'Hecho' : 'Paso '+(idx+1)+' de '+total;
+    $('steptxt').textContent=stepTxt;
+    // El paso va dentro del título (oculto a la vista) para que el lector de pantalla lo diga al cambiar de pantalla.
+    main.innerHTML='<h1 id="title" tabindex="-1"><span class="vh">'+stepTxt+'. </span>'+sc.h+'</h1>'+sc.html();
+    document.title=stepTxt+': '+sc.h;
+    if(sc.next) nextB.textContent=sc.next;
+    backB.disabled = !!sc.noBack || idx<=0;
+    if(sc.after) sc.after();
+    refreshNext(); fitBar();
+    if(focus!==false){ var h=$('title'); if(h){ h.focus({preventScroll:true}); window.scrollTo(0,0); } }
+  }
+  function refreshNext(){ var sc=SCREENS[S.step]; nextB.disabled = sc.canNext ? !sc.canNext() : false; }
+
+  function go(step){ S.step=step; render(); }
+  function goNext(){
+    if(S.step==='fin'){ S.imp=8000; S.plazo=DEMO_PRESELECT?48:null; S.fromMobile=false; go('importe'); return; }
+    var ord=order(), i=ord.indexOf(S.step);
+    go(i>=0 && i<ord.length-1 ? ord[i+1] : 'fin');
+  }
+  function goBack(){ var ord=order(), i=ord.indexOf(S.step); if(i>0) go(ord[i-1]); }
+
+  /* ---------- Importe y plazo ---------- */
+  function updateImporte(){
+    $('imp').textContent=fmt(S.imp)+' euros';
+    $('impDown').disabled = S.imp<=1000;
+    $('impUp').disabled = S.imp>=20000;
+    [36,48,60].forEach(function(n){
+      var c=pay(S.imp,n), int=c*n-S.imp;
+      $('cu'+n).textContent='Pagas unos '+fmt(c)+' euros al mes';
+      $('in'+n).textContent='Intereses en total: '+fmt(int)+' euros';
+      var lb=$('lb'+n), inp=lb.querySelector('input');
+      inp.checked = (S.plazo===n);
+      lb.classList.toggle('sel', S.plazo===n);
+    });
+    refreshNext();
+  }
+
+  /* ---------- QR (solo para la demo) ---------- */
+  function drawQR(){
+    var box=$('qrbox'); if(!box) return;
+    var url=location.href.split('#')[0]+'#firma';
+    try{
+      var qr=qrcode(0,'M'); qr.addData(url); qr.make();
+      var n=qr.getModuleCount(), q=3, size=n+q*2, d='';
+      for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(qr.isDark(r,c)) d+='M'+(c+q)+' '+(r+q)+'h1v1h-1z';
+      box.innerHTML='<svg viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Código QR" shape-rendering="crispEdges"><rect width="'+size+'" height="'+size+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+    }catch(e){
+      box.innerHTML='<p class="big">No se pudo dibujar el QR</p>';
+    }
+  }
+
+  /* ---------- Voz (siempre desde un botón) ---------- */
+  function setListen(on){
+    listenB.textContent = on ? 'Parar' : 'Escuchar';
+    listenB.setAttribute('aria-label', on ? 'Parar la lectura' : 'Escuchar esta pantalla');
+  }
+  function listen(){
+    if(!synth){ msg.textContent='Este navegador no puede leer en voz alta.'; return; }
+    try{
+      if(synth.speaking){ synth.cancel(); setListen(false); return; }
+      var sc=SCREENS[S.step];
+      var text = sc.speak ? sc.speak() : main.innerText;
+      var u=new SpeechSynthesisUtterance(text); u.lang='es-ES'; u.rate=0.95;
+      var v=(synth.getVoices()||[]).filter(function(x){ return x.lang && x.lang.toLowerCase().indexOf('es')===0; })[0];
+      if(v) u.voice=v;
+      u.onend=u.onerror=function(){ setListen(false); };
+      setListen(true); synth.speak(u);
+    }catch(e){ msg.textContent='No se pudo activar la voz en este navegador.'; setListen(false); }
+  }
+
+  /* ---------- Eventos ---------- */
+  main.addEventListener('click',function(e){
+    var t=e.target.closest('[data-act]'); if(!t) return;
+    if(t.getAttribute('data-act')==='imp'){
+      S.imp=Math.min(20000,Math.max(1000,S.imp+parseInt(t.getAttribute('data-d'),10))); updateImporte();
+    }
+  });
+  main.addEventListener('change',function(e){
+    if(e.target && e.target.name==='plazo'){ S.plazo=parseInt(e.target.value,10); updateImporte(); }
+  });
+  nextB.addEventListener('click',goNext);
+  backB.addEventListener('click',goBack);
+  listenB.addEventListener('click',listen);
+  window.addEventListener('resize',function(){ if(S.step==='movil' && !desktop()) render(false); else fitBar(); });
+
+  /* ---------- Arranque (el código del salto abre #firma) ---------- */
+  autoTheme();
+  if(location.hash==='#firma'){ S.step='firma'; S.fromMobile=true; }
+  render(false);
+})();
+</script>
+</body>
+</html>
