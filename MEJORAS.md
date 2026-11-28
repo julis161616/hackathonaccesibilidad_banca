@@ -443,21 +443,21 @@ Objetivo: WCAG 2.2 nivel AA.
 ## 5. Checklist
 
 **Prioridad 1 (antes del lunes)**
-- [ ] 2.1 Salto al móvil con el estado en el enlace, sin confirmar nada automáticamente
-- [ ] 2.2 Color de foco `#0b3d91`
-- [ ] 2.3 `aria-label="Aa, letra grande y voz"`
-- [ ] 2.4 Detectar ordenador por el puntero, no por el ancho
-- [ ] 2.5 README actualizado
+- [x] 2.1 Salto al móvil con el estado en el enlace, sin confirmar nada automáticamente
+- [x] 2.2 Color de foco `#0b3d91`
+- [x] 2.3 `aria-label="Aa, letra grande y voz"`
+- [x] 2.4 Detectar ordenador por el puntero, no por el ancho
+- [x] 2.5 README actualizado (faltan los usuarios del equipo en la sección Equipo)
 
 **Prioridad 2 (accesibilidad)**
-- [ ] 3.1 Contraste alto solo por preferencia y como perfil
-- [ ] 3.2 Quitar `aria-live` de `#imp`
-- [ ] 3.3 "Repítelo" siempre repite
-- [ ] 3.4 Librería del QR en `web/vendor/`
+- [x] 3.1 Contraste alto solo por preferencia y como perfil
+- [x] 3.2 Quitar `aria-live` de `#imp`
+- [x] 3.3 "Repítelo" siempre repite
+- [x] 3.4 Librería del QR en `web/vendor/`
 
 **Prioridad 3 (para quien revisa)**
-- [ ] 4.1 `logica.js` conectado
-- [ ] 4.2 Pruebas unitarias, prueba de extremo a extremo con axe y CI en verde
+- [x] 4.1 `logica.js` conectado
+- [ ] 4.2 Pruebas unitarias hechas (`npm test`). Faltan la prueba de extremo a extremo con axe y el CI
 - [ ] 4.3 `ACCESSIBILITY.md` con datos reales
 - [ ] 4.4 `prototipo/` archivado y nota sobre `innerHTML`
 

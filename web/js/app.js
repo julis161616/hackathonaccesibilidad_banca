@@ -16,14 +16,15 @@
 
   /* ---------- aspecto según perfil y sistema ---------- */
   function fitBar(){ bar.style.position=''; if(bar.offsetHeight > window.innerHeight*0.4) bar.style.position='static'; }
-  var mqC=window.matchMedia('(prefers-contrast: more)'), mqD=window.matchMedia('(prefers-color-scheme: dark)');
-  function autoTheme(){ document.body.classList.toggle('hc', mqC.matches || mqD.matches); }
-  try{ mqC.addEventListener('change',autoTheme); mqD.addEventListener('change',autoTheme); }catch(e){}
+  var mqC=window.matchMedia('(prefers-contrast: more)');
+  function autoTheme(){ document.body.classList.toggle('hc', !!S.hc || mqC.matches); }
+  try{ mqC.addEventListener('change',autoTheme); }catch(e){}
 
   function applyPrefs(){
     document.documentElement.classList.toggle('large',S.large);
     prefB.setAttribute('aria-pressed',String(S.large));
     listenB.hidden = !S.voice;
+    autoTheme();
     row.style.gridTemplateColumns = S.voice ? '' : 'minmax(0,1fr)';
     fitBar();
   }
@@ -84,10 +85,11 @@
     listenB.textContent=on?'Parar':'Escuchar';
     listenB.setAttribute('aria-label',on?'Parar la lectura':'Escuchar esta pantalla');
   }
-  function speak(text){
+  function speak(text, alternar){
     if(!synth){ msg.textContent='Este navegador no puede leer en voz alta.'; return; }
     try{
-      if(synth.speaking){ synth.cancel(); setListen(false); return; }
+      if(alternar && synth.speaking){ synth.cancel(); setListen(false); return; }
+      synth.cancel();
       var u=new SpeechSynthesisUtterance(text); u.lang='es-ES'; u.rate=0.95;
       var v=(synth.getVoices()||[]).filter(function(x){ return x.lang && x.lang.toLowerCase().indexOf('es')===0; })[0];
       if(v) u.voice=v; u.onend=u.onerror=function(){ setListen(false); };
@@ -103,14 +105,14 @@
     if(a==='pref'){ PA.setPerfil(v); S.t0=Date.now(); applyPrefs(); go('catalogo'); }
     else if(a==='prod'){ S.prod=PA.PRODS.filter(function(p){ return p.id===v; })[0]; go('importe'); }
     else if(a==='imp'){ S.imp=Math.min(20000,Math.max(1000,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte(); }
-    else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; S.st[id]='entendido'; addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
+    else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
     else if(a==='repeat'){ L=PA.terms(); term=L[S.ti]; id=term.id; S.rep[id]=(S.rep[id]||0)+1; addLog(id,'comprension','Repítelo');
       $('fb').textContent='Te lo repito: '+term.cl; if(S.voice) speak(term.cl); }
     else if(a==='alt'){ L=PA.terms(); id=L[S.ti].id; S.expl[id]=(S.expl[id]||0)+1; S.shown[id]=true; addLog(id,'comprension','Explícamelo de otra forma'); render(false);
       var al=main.querySelector('.fact.alt'); if(al){ al.setAttribute('tabindex','-1'); al.focus({preventScroll:false}); } if(S.voice) speak(PA.terms()[S.ti].alt); }
-    else if(a==='ok'){ L=PA.terms(); id=L[S.ti].id; S.st[id]='confirmado'; addLog(id,'acuerdo','Confirmo'); S.phase='q';
+    else if(a==='ok'){ L=PA.terms(); id=L[S.ti].id; PA.logica.confirmar(S.st,id); addLog(id,'acuerdo','Confirmo'); S.phase='q';
       if(S.ti<L.length-1){ S.ti++; render(); } else { go('revision'); } }
-    else if(a==='volver'){ L=PA.terms(); S.st[L[S.ti].id]='pendiente'; S.phase='q'; render(false); focusAsk(); }
+    else if(a==='volver'){ L=PA.terms(); PA.logica.volver(S.st,L[S.ti].id); S.phase='q'; render(false); focusAsk(); }
     else if(a==='goterm'){ S.ti=parseInt(v,10); S.phase='q'; go('contrato'); }
     else if(a==='skipjump'){ go('firma'); }
     else if(a==='newjump'){ S.jump=String(Math.floor(100000+Math.random()*900000)); render(false); msg.textContent='Código nuevo generado.'; }
@@ -123,17 +125,20 @@
   main.addEventListener('input',function(e){ if(e.target && e.target.id==='code') refreshNext(); });
   nextB.addEventListener('click',goNext);
   backB.addEventListener('click',goBack);
-  listenB.addEventListener('click',function(){ speak(main.innerText); });
+  listenB.addEventListener('click',function(){ speak(main.innerText, true); });
   prefB.addEventListener('click',function(){ PA.setPerfil(S.large ? 'estandar' : 'grande'); applyPrefs(); render(false); });
-  window.addEventListener('resize',function(){ if(S.step==='movil' && !PA.desktop()) render(false); else fitBar(); });
+  window.addEventListener('resize',fitBar);
 
   /* ---------- arranque ---------- */
   autoTheme();
   var hash=location.hash;
-  if(/demo/.test(hash)) S.demo=true;
-  if(hash==='#revision'){            // llegada desde el código del ordenador: mismo estado, paso de revisión
-    S.fromMobile=true; S.step='revision';
-    PA.terms().forEach(function(t){ S.st[t.id]='confirmado'; });
-  }
+  if(hash==='#demo') S.demo=true;     // exacto: un enlace con estado no puede activarlo por casualidad
+  var aviso='';
+  var m=hash.match(/^#revision=([A-Za-z0-9_-]+)$/);
+  if(m){                              // llegada desde el código del ordenador: se recupera la solicitud
+    if(PA.decodeEstado(m[1])){ S.fromMobile=true; S.step='revision'; }
+    else { aviso='El enlace no es válido. Empieza de nuevo.'; }
+  } else if(/^#revision/.test(hash)){ aviso='El enlace no es válido. Empieza de nuevo.'; }
   applyPrefs(); render(false);
+  if(aviso) msg.textContent=aviso;   // después de pintar, porque render() borra el mensaje
 })();

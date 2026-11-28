@@ -1,6 +1,6 @@
 <!--
   ANTES DE SUBIR: busca y sustituye en este archivo
-    TU_USUARIO/prestamo-accesible   →  tu usuario de GitHub y el nombre real del repositorio
+    julis161616/hackathonaccesibilidad_banca   →  tu usuario de GitHub y el nombre real del repositorio
     USUARIO_1, USUARIO_2 ...        →  los usuarios de GitHub de cada persona del equipo
 -->
 
@@ -63,12 +63,12 @@ La frase que queremos poder decir al final:
 7. **Continuar en el móvil** (solo en ordenador): NaviLens (marcador), QR para la demo y código de 6 dígitos que lee el lector de pantalla. Hay salida "Terminar en este ordenador".
 8. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
 
-**Modo rápido** (casilla en la primera pantalla o `#demo` en la URL): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo de 4:30.
+**Modo rápido** (casilla en la primera pantalla o `#demo` en la URL): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
 
 ### Decisiones de accesibilidad
 
 - Letra grande por defecto, respetando el tamaño de letra del navegador.
-- Contraste alto automático si el sistema está en modo oscuro o pide contraste alto.
+- Contraste alto si el sistema lo pide (`prefers-contrast: more`) o si la persona elige el perfil "Contraste alto".
 - "Paso X de Y" dentro del título de cada pantalla, para que lo lea el lector de pantalla.
 - Botones "Atrás" y "Escuchar" siempre en el mismo sitio.
 - La voz solo se activa al pulsar el botón (nunca sola).
@@ -84,18 +84,30 @@ web/                     La web (aquí se trabaja)
   index.html             Estructura de la página
   css/theme.css          Colores de marca, tipografía, bordes
   css/app.css            Diseño y componentes
-  js/core.js             Datos, estado y cálculo del préstamo
+  js/logica.js           Cálculo del préstamo y reglas del precheck (sin pantalla, con pruebas)
+  js/core.js             Datos, estado y enlace del salto al móvil
   js/perfiles.js         Perfiles de usuario (letra, voz, ...)
   js/terminos.js         Términos legales del precheck
   js/pantallas.js        Contenido de cada pantalla
   js/app.js              Navegación, eventos, voz y arranque
+  vendor/qrcode.js       Librería del QR (MIT), guardada en la repo
+tests/                   Pruebas de la lógica (npm test)
 prototipo/               Versión v4 en un solo archivo (referencia, no se toca)
 assets/                  Animaciones (SVG) de este README
 ```
 
-Abre `web/index.html` en el navegador (doble clic). No hace falta instalar nada. Para saltar a la revisión, como si llegaras desde el móvil, añade `#revision` a la URL. Con `#demo` se activa el modo rápido.
+Abre `web/index.html` en el navegador (doble clic). No hace falta instalar nada. Con `#demo` en la URL se activa el modo rápido. El QR del salto al móvil lleva en la dirección el préstamo elegido y los términos ya confirmados (simulación: en producción la sesión vive en el middleware y el enlace solo lleva un identificador de corta duración). 
 
 > Todos los datos de la demo son inventados. No es un banco real ni un contrato real.
+
+### 🧪 Pruebas
+
+La lógica del precheck (no se puede firmar sin confirmar cada término) y el cálculo del préstamo tienen pruebas automáticas. Hace falta Node.js:
+
+```
+npm install
+npm test
+```
 
 ### 👥 Quién toca qué
 
@@ -122,8 +134,8 @@ Los colores salen de `web/css/theme.css`. Ahora lleva un estilo bancario neutro 
 Los contribuidores se leen **automáticamente** del historial de GitHub: cada persona que haga *commits* aparecerá aquí con su foto.
 
 <p align="center">
-  <a href="https://github.com/TU_USUARIO/prestamo-accesible/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=TU_USUARIO/prestamo-accesible" alt="Foto de cada contribuidor del proyecto" />
+  <a href="https://github.com/julis161616/hackathonaccesibilidad_banca/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=julis161616/hackathonaccesibilidad_banca" alt="Foto de cada contribuidor del proyecto" />
   </a>
 </p>
 
@@ -169,7 +181,7 @@ Los contribuidores se leen **automáticamente** del historial de GitHub: cada pe
 ## ✅ Pendiente
 
 - [ ] Preguntar a NaviLens si un código puede llevar un enlace distinto por sesión (o si son fijos)
-- [ ] Comprobar que el QR se dibuja (usa una librería de cdnjs)
+- [ ] Comprobar que el QR se dibuja (la librería está en `web/vendor/`, no necesita internet)
 - [ ] Probar con lector de pantalla real (VoiceOver, TalkBack, NVDA)
 - [ ] Probar con una persona con baja visión o ciega
 - [ ] Definir los perfiles de usuario (baja visión / ciego) y sus diferencias

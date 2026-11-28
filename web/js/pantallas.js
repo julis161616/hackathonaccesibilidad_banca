@@ -30,7 +30,7 @@
 
   PA.drawQR = function(){
     var box=$('qrbox'); if(!box) return;
-    var url=location.href.split('#')[0]+'#revision';
+    var url=location.href.split('#')[0]+'#revision='+PA.encodeEstado();
     try{
       var qr=qrcode(0,'M'); qr.addData(url); qr.make();
       var n=qr.getModuleCount(), q=3, size=n+q*2, d='';
@@ -62,7 +62,7 @@
       html:function(){ return ''
         +'<div class="grp"><p class="lab" id="implab">¿Cuánto dinero necesitas?</p><div class="stepper">'
         +'<button type="button" class="sq" id="impDown" data-act="imp" data-d="-500" aria-label="500 euros menos">−</button>'
-        +'<output id="imp" aria-live="polite" aria-labelledby="implab"></output>'
+        +'<output id="imp" aria-labelledby="implab"></output>'
         +'<button type="button" class="sq" id="impUp" data-act="imp" data-d="500" aria-label="500 euros más">+</button></div></div>'
         +'<fieldset class="grp"><legend>¿En cuántos meses lo pagas?</legend><div class="chips">'
         +PA.PLAZOS.map(function(n){ return '<label class="choice" id="lb'+n+'"><input type="radio" name="plazo" value="'+n+'"><span class="t">'+n+' meses</span></label>'; }).join('')
@@ -92,7 +92,7 @@
     },
 
     revision:{ title:function(){ return 'Revisa antes de firmar'; }, next:'Continuar',
-      canNext:function(){ return PA.terms().every(function(t){ return S.st[t.id]==='confirmado'; }); },
+      canNext:function(){ return PA.logica.puedeFirmar(S.st, PA.terms().map(function(t){ return t.id; })); },
       html:function(){
         var L=PA.terms(), ok=L.filter(function(t){ return S.st[t.id]==='confirmado'; }).length;
         var items=L.map(function(t,i){

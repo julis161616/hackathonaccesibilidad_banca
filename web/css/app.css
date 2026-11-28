@@ -3,7 +3,7 @@
     --page:var(--page-bg); --panel:var(--panel-bg);
     --fg:var(--text); --muted:var(--text-muted); --card:#f1f4fa;
     --btn:var(--brand); --btnfg:var(--brand-contrast); --soft:var(--brand-soft);
-    --ok:#0a5c2e; --focus:#ff8a00; --demobg:#fff0a3; --demofg:#000;
+    --ok:#0a5c2e; --focus:#0b3d91; --demobg:#fff0a3; --demofg:#000;
   }
   /* Contraste alto automático (sistema en modo oscuro o contraste alto). No depende del tema de marca. */
   body.hc{

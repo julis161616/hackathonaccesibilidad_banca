@@ -1,7 +1,7 @@
 /* core.js · datos, estado y cálculo. Todo ficticio, sin datos personales. */
 (function(){
   'use strict';
-  var PA = window.PA = {};
+  var PA = window.PA = window.PA || {};   // logica.js se carga antes y ya ha puesto PA.logica
 
   PA.PRODS = [
     {id:'personal', n:'Préstamo personal',     d:'Para lo que necesites',           tin:7},
@@ -11,7 +11,8 @@
   PA.PLAZOS = [24,36,48,60,72];
 
   PA.$ = function(id){ return document.getElementById(id); };
-  PA.desktop = function(){ return window.matchMedia('(min-width:768px)').matches; };
+  /* Ordenador = puntero preciso con hover. No depende del ancho: ampliar la pantalla no cambia el recorrido. */
+  PA.desktop = function(){ return window.matchMedia('(hover: hover) and (pointer: fine)').matches; };
 
   /* Formato español: 8.000 €  ·  191,57 €  ·  7,23 % */
   PA.grp = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
@@ -23,7 +24,7 @@
 
   /* Estado de la sesión (en memoria; no se guarda nada de la persona) */
   PA.S = {
-    perfil:'estandar', large:false, voice:false, demo:false,
+    perfil:'estandar', large:false, voice:false, hc:false, demo:false,
     prod:PA.PRODS[0], imp:8000, plazo:48,
     step:'pref', ti:0, phase:'q',
     st:{}, expl:{}, rep:{}, shown:{}, log:[],
@@ -31,12 +32,33 @@
     jump:'482913', sms:'731906'
   };
 
-  /* Sistema francés: cuota, total, intereses, TAE */
+  /* Cálculo del préstamo: lo hace logica.js (sin pantalla, con pruebas). Aquí solo añadimos tin y n. */
   PA.calc = function(){
-    var S=PA.S, tin=S.prod.tin, n=S.plazo, C=S.imp, i=tin/1200, f=Math.pow(1+i,n);
-    var cuota=Math.round(C*i*f/(f-1)*100)/100;
-    var total=Math.round(cuota*n*100)/100;
-    return {tin:tin, n:n, c:cuota, tot:total, int:Math.round((total-C)*100)/100,
-            tae:(Math.pow(1+i,12)-1)*100, dem:tin+2};
+    var S=PA.S, k=PA.logica.calc(S.imp, S.prod.tin, S.plazo);
+    k.tin=S.prod.tin; k.n=S.plazo; return k;
+  };
+
+  /* Estado para el salto al móvil. SIMULACIÓN: en producción la sesión vive en el
+     middleware y el enlace solo lleva un identificador firmado y de corta duración. */
+  PA.encodeEstado = function(){
+    var S=PA.S, conf=Object.keys(S.st).filter(function(k){ return S.st[k]==='confirmado'; });
+    var d={p:S.prod.id, i:S.imp, n:S.plazo, d:S.demo?1:0, c:conf};
+    return btoa(JSON.stringify(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  };
+
+  /* Devuelve true si el enlace es válido y recupera la solicitud. Valida cada dato. */
+  PA.decodeEstado = function(txt){
+    try{
+      var d=JSON.parse(atob(txt.replace(/-/g,'+').replace(/_/g,'/')));
+      var prod=PA.PRODS.filter(function(p){ return p.id===d.p; })[0];
+      if(!prod) return false;
+      if(typeof d.i!=='number' || d.i<1000 || d.i>20000 || d.i%500!==0) return false;
+      if(PA.PLAZOS.indexOf(d.n)<0 || !Array.isArray(d.c)) return false;
+      var S=PA.S;
+      S.prod=prod; S.imp=d.i; S.plazo=d.n; S.demo=(d.d===1);
+      var validos=PA.terms().map(function(t){ return t.id; });
+      d.c.forEach(function(id){ if(validos.indexOf(id)>=0) S.st[id]='confirmado'; });
+      return true;
+    }catch(e){ return false; }
   };
 })();

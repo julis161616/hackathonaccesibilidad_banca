@@ -15,7 +15,7 @@
   <header class="brandbar">
     <span class="logo-mark" aria-hidden="true">BE</span>
     <span class="logo-name">Banco Ejemplo<span class="logo-sub">Préstamos</span></span>
-    <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Letra grande y voz" title="Letra grande y voz">Aa</button>
+    <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Aa, letra grande y voz" title="Letra grande y voz">Aa</button>
   </header>
   <div class="stepline">
     <p id="steptxt" class="step" aria-hidden="true"></p>
@@ -35,9 +35,10 @@
 
 <noscript><p style="padding:1rem">Esta web necesita JavaScript.</p></noscript>
 
-<!-- QR de la demo -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<!-- QR de la demo (librería qrcode-generator 1.4.4, licencia MIT, guardada en la repo: no depende de internet) -->
+<script src="vendor/qrcode.js"></script>
 <!-- Orden importa: cada archivo usa lo anterior -->
+<script src="js/logica.js"></script>     <!-- cálculo y reglas del precheck (sin pantalla) -->
 <script src="js/core.js"></script>       <!-- datos, estado, cálculo del préstamo -->
 <script src="js/perfiles.js"></script>   <!-- perfiles de usuario (letra, voz, ...) -->
 <script src="js/terminos.js"></script>   <!-- términos legales del precheck -->

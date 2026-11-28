@@ -1,0 +1,11 @@
+{
+  "name": "prestamo-accesible",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "serve": "npx http-server web -p 4173 -c-1"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}
