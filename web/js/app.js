@@ -23,9 +23,7 @@
   function applyPrefs(){
     document.documentElement.classList.toggle('large',S.large);
     prefB.setAttribute('aria-pressed',String(S.large));
-    listenB.hidden = !S.voice;
     autoTheme();
-    row.style.gridTemplateColumns = S.voice ? '' : 'minmax(0,1fr)';
     fitBar();
   }
 
@@ -78,7 +76,7 @@
   }
   function reset(){
     S.st={}; S.expl={}; S.rep={}; S.shown={}; S.log=[]; S.ti=0; S.phase='q'; S.t0=null; S.secs=null;
-    S.fromMobile=false; S.imp=8000; S.plazo=48; S.prod=PA.PRODS[0]; S.step='pref'; render();
+    S.vozActiva=false; S.fromMobile=false; S.imp=8000; S.plazo=48; S.prod=PA.PRODS[0]; S.step='pref'; render();
   }
 
   /* ---------- voz: siempre desde un botón, nunca sola ---------- */
@@ -112,9 +110,9 @@
     else if(a==='imp'){ S.imp=Math.min(PA.IMP_MAX,Math.max(PA.IMP_MIN,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte(); }
     else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
     else if(a==='repeat'){ L=PA.terms(); term=L[S.ti]; id=term.id; S.rep[id]=(S.rep[id]||0)+1; addLog(id,'comprension','Repítelo');
-      $('fb').textContent='Te lo repito: '+term.cl; if(S.voice) speak(term.cl); }
+      $('fb').textContent='Te lo repito: '+term.cl; if(S.vozActiva) speak(term.cl); }
     else if(a==='alt'){ L=PA.terms(); id=L[S.ti].id; S.expl[id]=(S.expl[id]||0)+1; S.shown[id]=true; addLog(id,'comprension','Explícamelo de otra forma'); render(false);
-      var al=main.querySelector('.fact.alt'); if(al){ al.setAttribute('tabindex','-1'); al.focus({preventScroll:false}); } if(S.voice) speak(PA.terms()[S.ti].alt); }
+      var al=main.querySelector('.fact.alt'); if(al){ al.setAttribute('tabindex','-1'); al.focus({preventScroll:false}); } if(S.vozActiva) speak(PA.terms()[S.ti].alt); }
     else if(a==='ok'){ L=PA.terms(); id=L[S.ti].id; PA.logica.confirmar(S.st,id); addLog(id,'acuerdo','Confirmo'); S.phase='q';
       if(S.ti<L.length-1){ S.ti++; render(); } else { go('revision'); } }
     else if(a==='volver'){ L=PA.terms(); PA.logica.volver(S.st,L[S.ti].id); S.phase='q'; render(false); focusAsk(); }
@@ -131,7 +129,10 @@
   main.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='impIn'){ e.preventDefault(); var r=PA.commitImporte(); if(r!==null) msg.textContent=r; } });
   nextB.addEventListener('click',goNext);
   backB.addEventListener('click',goBack);
-  listenB.addEventListener('click',function(){ var sc=SCREENS[S.step]; speak(sc.voz ? sc.voz() : main.innerText, true); });
+  listenB.addEventListener('click',function(){
+    S.vozActiva=true;   // quien pulsa Escuchar también oye "Repítelo" y "Explícamelo"; nadie oye nada sin pedirlo
+    var sc=SCREENS[S.step]; speak(sc.voz ? sc.voz() : main.innerText, true);
+  });
   prefB.addEventListener('click',function(){ PA.setPerfil(S.large ? 'estandar' : 'grande'); applyPrefs(); render(false); });
   window.addEventListener('resize',fitBar);
 

@@ -25,7 +25,7 @@
 
   /* Estado de la sesión (en memoria; no se guarda nada de la persona) */
   PA.S = {
-    perfil:'estandar', large:false, voice:false, hc:false, demo:false,
+    perfil:'estandar', large:false, hc:false, demo:false, vozActiva:false,
     prod:PA.PRODS[0], imp:8000, plazo:48,
     step:'pref', ti:0, phase:'q',
     st:{}, expl:{}, rep:{}, shown:{}, log:[],
