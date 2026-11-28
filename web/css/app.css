@@ -109,6 +109,8 @@
   /* Cuota siempre visible mientras se elige importe y plazo */
   .cuotabar{position:sticky;top:0;z-index:3;margin:0 0 .8rem;padding:.4rem .8rem;background:var(--panel);
     border:3px solid var(--line);border-left:12px solid var(--btn);border-radius:var(--radius);font-weight:800;font-size:1.2rem;line-height:1.2}
+  .cuotabar .cq1{display:block;font-size:1rem;font-weight:700}
+  .cuotabar .cq2{display:block}
   /* "De cada 100 € que devuelves": barra con trama, no solo color */
   .reparto{display:flex;height:1.6rem;border:3px solid var(--line);border-radius:.6rem;overflow:hidden;margin:.6rem 0 .4rem;background:var(--panel)}
   .rc{display:block;height:100%;background:var(--btn)}
@@ -117,3 +119,39 @@
   .sw{display:inline-block;width:1rem;height:1rem;border:2px solid var(--line);vertical-align:-.1em}
   .sc{background:var(--btn)}
   .si{background:repeating-linear-gradient(45deg,var(--fg) 0 .2rem,var(--panel) .2rem .4rem)}
+
+  /* ===== Capa de diseño propia (más ligera). Lo no interactivo pierde el borde grueso; botones y campos lo conservan. ===== */
+  body{background:linear-gradient(180deg,#eef2fa 0,#dfe7f5 100%) fixed}
+  body.hc{background:#000}
+  .brandbar{border-bottom:1px solid #b9c5df;box-shadow:0 2px 8px rgba(11,31,77,.06)}
+  .logo-mark{box-shadow:0 2px 6px rgba(11,31,77,.25)}
+  .stepline{margin:.6rem 1rem 0;display:block}
+  .prog{display:flex;gap:.3rem;margin:.45rem 0 0}
+  .prog i{flex:1;height:.4rem;border-radius:.4rem;background:#b9c5df}
+  .prog i.on{background:var(--btn)}
+  body.hc .prog i{background:#555}
+  body.hc .prog i.on{background:var(--btn)}
+  main{border:0;box-shadow:0 1px 2px rgba(11,31,77,.10),0 10px 28px rgba(11,31,77,.10);padding:1.2rem 1.1rem}
+  body.hc main{border:3px solid var(--line);box-shadow:none}
+  h1{font-size:1.5rem;letter-spacing:-.01em;margin:.1rem 0 .9rem}
+  .fact{border:0;border-left:8px solid var(--btn);background:var(--card);box-shadow:none}
+  body.hc .fact{border:3px solid var(--line);border-left-width:12px}
+  .list li{border:0;border-left:8px solid var(--btn)}
+  body.hc .list li{border:3px solid var(--line);border-left-width:12px}
+  /* Cuota fija: es lo más importante de la pantalla, así que va en el color de marca */
+  .cuotabar{background:var(--btn);color:var(--btnfg);border:0;border-radius:var(--radius);padding:.55rem .9rem;
+    box-shadow:0 4px 12px rgba(11,31,77,.25)}
+  .cuotabar .cq1{font-size:.95rem;font-weight:700}
+  .cuotabar .cq2{font-size:1.4rem;font-weight:800}
+  body.hc .cuotabar{border:3px solid #fff;box-shadow:none}
+  .primary{box-shadow:0 3px 8px rgba(11,31,77,.25)}
+  body.hc .primary{box-shadow:none}
+  .primary:hover:not(:disabled){background:#082f6f;border-color:#082f6f}
+  body.hc .primary:hover:not(:disabled){background:#fff;border-color:#fff}
+  .secondary{border-width:2px;background:var(--panel)}
+  .secondary:hover:not(:disabled){background:var(--soft)}
+  .choice{border-width:2px}
+  .choice.sel{border-width:6px;border-color:var(--btn)}
+  .bar{border-top:1px solid #b9c5df;box-shadow:0 -6px 18px rgba(11,31,77,.08)}
+  body.hc .bar{border-top:3px solid var(--line);box-shadow:none}
+  .bar{z-index:5}   /* el pie va siempre por encima de la cuota fija, también con letra grande */

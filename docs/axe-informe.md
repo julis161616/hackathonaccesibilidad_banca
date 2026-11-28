@@ -25,8 +25,8 @@
 
 ## Lo que axe no puede decidir sola (hay que mirarlo a mano)
 
+- `color-contrast`: 121 auditorías marcadas como "incompletas".
 - `label-content-name-mismatch`: 127 auditorías marcadas como "incompletas".
-- `color-contrast`: 87 auditorías marcadas como "incompletas".
 
 ## Teclado (comprobación automática con la tecla Tab, ordenador, opción estándar)
 

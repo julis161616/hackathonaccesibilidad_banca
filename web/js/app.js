@@ -34,7 +34,9 @@
   }
 
   /* ---------- pintar pantalla ---------- */
-  function heading(titulo, vh){ return '<h1 id="title" tabindex="-1"><span class="vh">'+vh+'. </span>'+titulo+'</h1>'; }
+  /* vhAfter: el lector de pantalla dice primero el título (por ejemplo, el nombre del término) y después "Paso X de Y". */
+  function heading(titulo, vh, despues){ return despues ? '<h1 id="title" tabindex="-1">'+titulo+'<span class="vh">. '+vh+'</span></h1>'
+    : '<h1 id="title" tabindex="-1"><span class="vh">'+vh+'. </span>'+titulo+'</h1>'; }
 
   function render(focus){
     if(synth){ try{ synth.cancel(); }catch(e){} }
@@ -46,8 +48,9 @@
     else if(idx<0){ label='Antes de firmar'; vh='Revisión'; }
     else{ label='Paso '+(idx+1)+' de '+total; next=ord[idx+1]; if(next) label+=' · Siguiente: '+PA.NAMES[next]; vh='Paso '+(idx+1)+' de '+total+(sc.vh ? '. '+sc.vh() : ''); }
     $('steptxt').textContent=label;
-    main.innerHTML=heading(sc.title(),vh)+sc.html();
-    document.title=vh+': '+sc.title();
+    var pr=$('prog'); if(pr){ var h=''; for(var q=0;q<total;q++) h+='<i'+((S.step==='fin'||q<=idx||(idx<0&&q<total-1))?' class="on"':'')+'></i>'; pr.innerHTML=h; }
+    main.innerHTML=heading(sc.title(),vh,sc.vhAfter)+sc.html();
+    document.title=sc.vhAfter ? sc.title()+'. '+vh : vh+': '+sc.title();
     if(sc.next) nextB.textContent=sc.next;
     nextB.hidden=!!sc.noNext;
     backB.disabled=!!sc.noBack;
@@ -111,9 +114,9 @@
     else if(a==='imp'){ S.imp=Math.min(PA.IMP_MAX,Math.max(PA.IMP_MIN,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte(); }
     else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
     else if(a==='repeat'){ L=PA.terms(); term=L[S.ti]; id=term.id; S.rep[id]=(S.rep[id]||0)+1; addLog(id,'comprension','Repítelo');
-      $('fb').textContent='Te lo repito: '+term.cl; if(S.vozActiva) speak(term.cl); }
+      $('fb').textContent='Te lo repito: '+term.cl; if(S.vozActiva) speak(term.nombre+'. '+term.cl); }
     else if(a==='alt'){ L=PA.terms(); id=L[S.ti].id; S.expl[id]=(S.expl[id]||0)+1; S.shown[id]=true; addLog(id,'comprension','Explícamelo de otra forma'); render(false);
-      var al=main.querySelector('.fact.alt'); if(al){ al.setAttribute('tabindex','-1'); al.focus({preventScroll:false}); } if(S.vozActiva) speak(PA.terms()[S.ti].alt); }
+      var al=main.querySelector('.fact.alt'); if(al){ al.setAttribute('tabindex','-1'); al.focus({preventScroll:false}); } if(S.vozActiva) speak(PA.terms()[S.ti].nombre+'. '+PA.terms()[S.ti].alt); }
     else if(a==='ok'){ L=PA.terms(); id=L[S.ti].id; PA.logica.confirmar(S.st,id); addLog(id,'acuerdo','Confirmo'); S.phase='q';
       var sig=-1; for(var q=S.ti+1;q<L.length;q++){ if(S.st[L[q].id]!=='confirmado'){ sig=q; break; } }   // salta los que ya están confirmados
       if(sig>=0){ S.ti=sig; render(); } else { go(PA.logica.puedeFirmar(S.st, L.map(function(t){ return t.id; })) ? 'resumen' : 'revision'); } }

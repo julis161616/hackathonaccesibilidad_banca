@@ -24,8 +24,8 @@
       var lb=$('lb'+n), inp=lb.querySelector('input');
       inp.checked=(S.plazo===n); lb.classList.toggle('sel',S.plazo===n);
     });
-    $('cuotaTxt').textContent='Pagas '+eur(k.c)+' € al mes';
-    $('res').innerHTML='<span class="vh">Pagas cada mes '+eur(k.c)+' euros. </span><span class="k">En total devolverás</span><span class="v">'+eur(k.tot)+' €</span>'
+    $('cuotaTxt').innerHTML='<span class="cq1">'+grp(S.imp)+' € en '+S.plazo+' meses</span><span class="cq2">Pagarás '+eur(k.c)+' € al mes</span>';
+    $('res').innerHTML='<span class="vh">Pides '+grp(S.imp)+' euros en '+S.plazo+' meses. Pagarás cada mes '+eur(k.c)+' euros. </span><span class="k">En total devolverás</span><span class="v">'+eur(k.tot)+' €</span>'
       +'<span class="s">De ellos, '+eur(k.int)+' € son intereses.</span>';
   };
 
@@ -87,7 +87,7 @@
       after:function(){ PA.updateImporte(); }
     },
 
-    contrato:{ noNext:true, title:function(){ return PA.terms()[S.ti].nombre; },
+    contrato:{ noNext:true, vhAfter:true, title:function(){ return PA.terms()[S.ti].nombre; },
       vh:function(){ return 'Término '+(S.ti+1)+' de '+PA.terms().length; },
       html:function(){
         var L=PA.terms(), t=L[S.ti], id=t.id, q=(S.phase==='q');

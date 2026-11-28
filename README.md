@@ -45,7 +45,7 @@ Además, el marco normativo empuja en esa dirección (ver [Fuentes](#-fuentes)):
 Un **middleware** se coloca entre el banco y la persona: toma el proceso de contratación del banco y lo presenta en un modo accesible: una decisión por pantalla, lenguaje claro, resumen antes del contrato, voz a un botón y un salto fácil del ordenador al móvil con NaviLens.
 
 <p align="center">
-  <img src="assets/flujo.svg" alt="Flujo del prototipo: preferencias, catálogo, importe y plazo, precheck de cada término, revisión, resumen, salto al móvil y firma." width="100%">
+  <img src="assets/flujo.svg" alt="Flujo del prototipo: preferencias, importe y plazo, precheck de cada término, resumen, salto al móvil y firma." width="100%">
 </p>
 
 La frase que queremos poder decir al final:
@@ -55,13 +55,13 @@ La frase que queremos poder decir al final:
 ### Flujo del prototipo
 
 1. **Preferencias**: tres opciones (letra grande, contraste alto, modo estándar). Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
-2. **Catálogo**: tres préstamos ficticios (personal, coche, reforma).
-3. **Importe y plazo**: la persona escribe la cantidad (de 1.000 a 20.000 €, de 100 en 100; si escribe otra, se ajusta y se le dice) o usa los botones +/− de 500 €. Plazos de 24 a 72 meses y cuota grande que se actualiza al momento. La voz se para en cuanto la persona cambia algo y nunca habla sola.
-4. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado.
-5. **Revisión**: estado de cada término. No se puede firmar con ninguno pendiente.
-6. **Resumen en lenguaje claro**, con el aviso de que el documento legal es el contrato original.
-7. **Continuar en el móvil** (solo en ordenador): tres pasos escritos (abrir NaviLens, apuntar sin enfocar, NaviLens lo lee y abre la firma), un único código (en la demo, un QR normal; en la versión real, NaviLens), "Enviarme el enlace al móvil" para quien no pueda escanear, y el botón "Terminar en este ordenador".
-8. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
+2. **Importe y plazo** (préstamo personal): la persona escribe la cantidad (de 1.000 a 20.000 €, de 100 en 100; si escribe otra, se ajusta y se le dice) o usa los botones +/− de 500 €. Plazos de 24 a 72 meses. **La cuota se queda fija en pantalla** mientras se elige, y se actualiza al momento. La voz se para en cuanto la persona cambia algo y nunca habla sola.
+3. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado. Al confirmar el último se pasa directamente al resumen. Solo aparece una pantalla de **revisión** si falta algún término por confirmar (por ejemplo, al llegar desde el móvil con la solicitud a medias); no se puede firmar con ninguno pendiente.
+4. **Resumen en lenguaje claro**, con una barra de **"De cada 100 € que devuelves, 13 son intereses"** y el aviso de que el documento legal es el contrato original.
+5. **Continuar en el móvil** (solo en ordenador): tres pasos escritos (abrir NaviLens, apuntar sin enfocar, NaviLens lo lee y abre la firma), un único código (en la demo, un QR normal; en la versión real, NaviLens), "Enviarme el enlace al móvil" para quien no pueda escanear, y el botón "Terminar en este ordenador".
+6. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
+
+Para simplificar, el prototipo ya no tiene pantalla de catálogo de préstamos: empieza directamente con el préstamo personal. Los otros dos productos siguen en `js/core.js` por si se quiere volver a ofrecerlos.
 
 **Modo rápido** (solo con `#demo` al final de la URL; no aparece en la pantalla): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
 
@@ -72,7 +72,8 @@ La frase que queremos poder decir al final:
 - "Paso X de Y" dentro del título de cada pantalla, para que lo lea el lector de pantalla.
 - Botones "Atrás" y "Escuchar" siempre en el mismo sitio.
 - El botón "Escuchar" está en todas las opciones y en todas las pantallas. La voz solo suena al pulsarlo (nunca sola), se para en cuanto la persona toca algo y, una vez pedida, también lee "Repítelo" y "Explícamelo de otra forma".
-- Nada depende de ver la pantalla: el salto al móvil ofrece código NaviLens y código hablado.
+- Nada depende de ver la pantalla: el salto al móvil ofrece un único código NaviLens y, para quien no pueda escanear, "Enviarme el enlace al móvil".
+- Qué se ha comprobado de verdad y qué falta: [`ACCESSIBILITY.md`](ACCESSIBILITY.md) y el informe automático [`docs/axe-informe.md`](docs/axe-informe.md).
 - Las animaciones de este README respetan `prefers-reduced-motion`.
 
 ---
@@ -91,7 +92,9 @@ web/                     La web (aquí se trabaja)
   js/pantallas.js        Contenido de cada pantalla
   js/app.js              Navegación, eventos, voz y arranque
   vendor/qrcode.js       Librería del QR (MIT), guardada en la repo
-tests/                   Pruebas de la lógica (npm test)
+tests/                   Pruebas de la lógica (npm test) y de accesibilidad con axe (tests/axe_check.py)
+docs/axe-informe.md      Último informe de axe: 127 pantallas, 0 violaciones
+ACCESSIBILITY.md         Qué se ha comprobado, qué no y cómo repetirlo
 prototipo/               Versión v4 en un solo archivo (referencia, no se toca)
 assets/                  Animaciones (SVG) de este README
 ```
@@ -108,6 +111,17 @@ La lógica del precheck (no se puede firmar sin confirmar cada término) y el c�
 npm install
 npm test
 ```
+
+La comprobación de accesibilidad (axe-core) recorre el flujo completo con las tres opciones, en ordenador y móvil, en claro y oscuro, y comprueba el teclado:
+
+```
+npm install
+pip install playwright
+playwright install chromium
+python tests/axe_check.py
+```
+
+El resultado se guarda en `docs/axe-informe.md`. Lee `ACCESSIBILITY.md` para saber qué cubre y qué no.
 
 ### 👥 Quién toca qué
 
