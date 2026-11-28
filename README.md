@@ -54,9 +54,9 @@ La frase que queremos poder decir al final:
 
 ### Flujo del prototipo
 
-1. **Preferencias**: tres opciones (letra grande y voz, contraste alto, modo estándar). Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
+1. **Preferencias**: cuatro opciones (letra grande y voz, escuchar cada pantalla con letra normal, contraste alto, modo estándar). Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
 2. **Catálogo**: tres préstamos ficticios (personal, coche, reforma).
-3. **Importe y plazo**: botones +/− de 500 €, plazos de 24 a 72 meses y cuota grande que se actualiza al momento.
+3. **Importe y plazo**: la persona escribe la cantidad (de 1.000 a 20.000 €, de 100 en 100; si escribe otra, se ajusta y se le dice) o usa los botones +/− de 500 €. Plazos de 24 a 72 meses y cuota grande que se actualiza al momento. La voz se para en cuanto la persona cambia algo y nunca habla sola.
 4. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado.
 5. **Revisión**: estado de cada término. No se puede firmar con ninguno pendiente.
 6. **Resumen en lenguaje claro**, con el aviso de que el documento legal es el contrato original.

@@ -26,10 +26,11 @@
 
   PA.PERFILES = {
     grande:   {id:'grande',   nombre:'Letra grande y voz', desc:'Letra más grande y un botón para escuchar cada pantalla', large:true,  voice:true},
+    escuchar: {id:'escuchar', nombre:'Escuchar cada pantalla', desc:'Letra de tamaño habitual y un botón para escuchar el texto', large:false, voice:true},
     contraste:{id:'contraste', nombre:'Contraste alto', desc:'Letras amarillas sobre fondo negro, letra grande y voz', large:true, voice:true, hc:true},
     estandar: {id:'estandar', nombre:'Modo estándar',      desc:'Tamaño de letra habitual',                                 large:false, voice:false}
   };
-  PA.PERFILES_ORDEN = ['grande','contraste','estandar'];
+  PA.PERFILES_ORDEN = ['grande','escuchar','contraste','estandar'];
 
   PA.perfil = function(){ return PA.PERFILES[PA.S.perfil]; };
 

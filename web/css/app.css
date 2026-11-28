@@ -47,6 +47,10 @@
   legend,.lab{font-weight:700;font-size:1.1rem;margin:0 0 .6rem;padding:0;display:block}
   .grp{margin:0 0 1.1rem}
   .stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+  .amountrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .amount{flex:1 1 8rem;min-width:0;min-height:3.4rem;padding:.3rem .6rem;font:inherit;font-size:1.8rem;font-weight:800;text-align:center;
+    border:3px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg)}
+  .unit{font-size:1.4rem;font-weight:800}
   .stepper output{grid-column:1 / -1;order:-1;text-align:center;font-weight:800;font-size:1.8rem;line-height:1.1}
   .sq{width:100%;min-height:3rem;border:3px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg);
     font-size:2rem;font-weight:800;cursor:pointer;line-height:1}
@@ -87,3 +91,18 @@
   .msg:empty{display:none}
   [hidden]{display:none!important}
   @media (max-height:480px){.bar{position:static}}
+  /* Pantalla muy estrecha con letra grande: se reduce lo fijo (cabecera y botones) para no partir palabras */
+  @media (max-width:420px){
+    html.large .logo-mark{width:1.6rem;height:1.6rem;font-size:.7rem;border-radius:.4rem}
+    html.large .logo-name{font-size:.7rem}
+    html.large .logo-sub{display:none}
+    html.large .pbtn{min-width:2.2rem;min-height:2rem;font-size:.8rem;padding:.1rem .3rem}
+    html.large .bar .secondary{font-size:.75rem;padding:.2rem .2rem}
+    html.large .bar .primary{font-size:.9rem}
+    html.large .choice{padding:.5rem .6rem;gap:.5rem}
+    html.large .choice.sel{padding:calc(.5rem - 3px) calc(.6rem - 3px)}
+    html.large .choice .t{font-size:1rem}
+    html.large .choice .d{font-size:.8rem}
+    html.large .choice input{width:1.1rem;height:1.1rem}
+  }
+
