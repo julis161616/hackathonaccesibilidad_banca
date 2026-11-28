@@ -116,8 +116,7 @@
       if(S.ti<L.length-1){ S.ti++; render(); } else { go('revision'); } }
     else if(a==='volver'){ L=PA.terms(); PA.logica.volver(S.st,L[S.ti].id); S.phase='q'; render(false); focusAsk(); }
     else if(a==='goterm'){ S.ti=parseInt(v,10); S.phase='q'; go('contrato'); }
-    else if(a==='skipjump'){ go('firma'); }
-    else if(a==='newjump'){ S.jump=String(Math.floor(100000+Math.random()*900000)); render(false); msg.textContent='Código nuevo generado.'; }
+    else if(a==='sendlink'){ msg.textContent='Enlace enviado a tu móvil (simulado en la demo).'; }
     else if(a==='newsms'){ S.sms=String(Math.floor(100000+Math.random()*900000)); var c=$('code'); if(c){ c.value=S.sms.slice(0,3)+' '+S.sms.slice(3); } refreshNext(); msg.textContent='Código nuevo enviado (simulado).'; }
   });
   main.addEventListener('change',function(e){

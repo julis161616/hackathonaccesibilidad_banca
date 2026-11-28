@@ -113,15 +113,16 @@
         +'<p class="note"><strong>El documento que vale legalmente es el contrato original</strong> que emite el banco. Este resumen te ayuda a entenderlo.</p>'; }
     },
 
-    movil:{ title:function(){ return 'Sigue en tu móvil'; }, next:'Ya estoy en el móvil',
+    movil:{ title:function(){ return 'Sigue en tu móvil'; }, next:'Terminar en este ordenador',
       html:function(){ return ''
-        +'<p class="lead">Vas a cambiar de dispositivo para firmar. Tu solicitud sigue donde la dejas y no pierdes nada. Si prefieres, puedes terminar aquí.</p>'
-        +'<button type="button" class="secondary inmain" data-act="skipjump">Terminar en este ordenador</button>'
-        +'<div class="navi">Aquí irá el código NaviLens: apunta el móvil sin enfocar</div>'
-        +'<details><summary>QR estándar y código para escribir</summary><div class="in"><div class="qr" id="qrbox"></div>'
-        +'<p class="lab" style="margin-top:.8rem">Código para el móvil</p><p class="v" style="font-size:1.6rem;font-weight:800;margin:0"><span aria-hidden="true">'+S.jump.slice(0,3)+' '+S.jump.slice(3)+'</span><span class="vh">'+S.jump.split('').join(' ')+'</span></p></div></details>'
-        +'<button type="button" class="secondary inmain" data-act="newjump">Generar código nuevo</button>'
-        +'<p class="note">El código caduca a los 10 minutos. Si caduca, pides otro.</p>'; },
+        +'<p class="lead">Para firmar, pasa al móvil. Tu solicitud no se pierde.</p>'
+        +'<ol class="steps">'
+        +'<li>Abre <strong>NaviLens</strong> en tu móvil.</li>'
+        +'<li>Apúntalo hacia esta pantalla. No hace falta enfocar.</li>'
+        +'<li>NaviLens te lo lee en voz alta y abre la firma.</li></ol>'
+        +'<div class="qr" id="qrbox" role="img" aria-label="Código para continuar en el móvil. Se lee con NaviLens."></div>'
+        +'<button type="button" class="secondary inmain" style="margin-top:.8rem" data-act="sendlink">Enviarme el enlace al móvil</button>'
+        +'<p class="note">Demo: este es un QR normal, para escanearlo con cualquier cámara. En la versión real aquí iría el código NaviLens.</p>'; },
       after:function(){ PA.drawQR(); }
     },
 

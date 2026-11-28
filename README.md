@@ -60,7 +60,7 @@ La frase que queremos poder decir al final:
 4. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado.
 5. **Revisión**: estado de cada término. No se puede firmar con ninguno pendiente.
 6. **Resumen en lenguaje claro**, con el aviso de que el documento legal es el contrato original.
-7. **Continuar en el móvil** (solo en ordenador): NaviLens (marcador), QR para la demo y código de 6 dígitos que lee el lector de pantalla. Hay salida "Terminar en este ordenador".
+7. **Continuar en el móvil** (solo en ordenador): tres pasos escritos (abrir NaviLens, apuntar sin enfocar, NaviLens lo lee y abre la firma), un único código (en la demo, un QR normal; en la versión real, NaviLens), "Enviarme el enlace al móvil" para quien no pueda escanear, y el botón "Terminar en este ordenador".
 8. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
 
 **Modo rápido** (solo con `#demo` al final de la URL; no aparece en la pantalla): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
