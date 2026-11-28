@@ -63,6 +63,7 @@
 
   function goNext(){
     if(S.step==='fin'){ reset(); return; }
+    if(S.step==='pref') S.t0=Date.now();
     var ord=order(), i=ord.indexOf(S.step);
     if(S.step==='firma'){ if(S.t0){ S.secs=Math.round((Date.now()-S.t0)/1000); } go('fin'); return; }
     go(ord[i+1]);
@@ -102,7 +103,8 @@
     var t=e.target.closest('[data-act]'); if(!t) return;
     var a=t.getAttribute('data-act'), v=t.getAttribute('data-v');
     var L, term, id;
-    if(a==='pref'){ PA.setPerfil(v); S.t0=Date.now(); applyPrefs(); go('catalogo'); }
+    if(a==='pref'){ PA.setPerfil(v); applyPrefs(); render(false);
+      var elegido=main.querySelector('[data-act=pref][data-v="'+v+'"]'); if(elegido) elegido.focus({preventScroll:true}); }
     else if(a==='prod'){ S.prod=PA.PRODS.filter(function(p){ return p.id===v; })[0]; go('importe'); }
     else if(a==='imp'){ S.imp=Math.min(20000,Math.max(1000,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte(); }
     else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
@@ -120,7 +122,6 @@
   });
   main.addEventListener('change',function(e){
     if(e.target && e.target.name==='plazo'){ S.plazo=parseInt(e.target.value,10); PA.updateImporte(); }
-    if(e.target && e.target.id==='demoChk'){ S.demo=e.target.checked; S.ti=0; S.phase='q'; }
   });
   main.addEventListener('input',function(e){ if(e.target && e.target.id==='code') refreshNext(); });
   nextB.addEventListener('click',goNext);

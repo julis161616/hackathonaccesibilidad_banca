@@ -41,15 +41,16 @@
 
   /* ---- pantallas ---- */
   PA.SCREENS = {
-    pref:{ title:function(){ return '¿Cómo prefieres usar la app?'; }, noNext:true, noBack:true,
+    pref:{ title:function(){ return '¿Cómo prefieres usar la app?'; }, next:'Empezar', noBack:true,
       html:function(){
         var botones=PA.PERFILES_ORDEN.map(function(id){
-          var p=PA.PERFILES[id];
-          return '<button type="button" class="choice" data-act="pref" data-v="'+p.id+'"><span><span class="t">'+p.nombre+'</span><span class="d">'+p.desc+'</span></span></button>';
+          var p=PA.PERFILES[id], sel=(S.perfil===id);
+          return '<button type="button" class="choice'+(sel?' sel':'')+'" data-act="pref" data-v="'+p.id+'" aria-pressed="'+sel+'">'
+            +'<span><span class="t">'+p.nombre+'</span><span class="d">'+p.desc+'</span>'
+            +(sel?'<span class="d"><strong>✔ Seleccionado</strong></span>':'')+'</span></button>';
         }).join('');
-        return '<p class="lead">Puedes cambiarlo cuando quieras. No te preguntamos por ninguna discapacidad.</p>'+botones
-          +'<details><summary>Opciones de la demo</summary><div class="in"><label class="choice" style="margin:0"><input type="checkbox" id="demoChk"'+(S.demo?' checked':'')+'>'
-          +'<span><span class="t">Modo rápido</span><span class="d">Agrupa las confirmaciones en dos (cuota y coste total) para probarlo en un minuto</span></span></label></div></details>';
+        return '<p class="lead">Toca una opción para ver cómo queda. Cuando te guste, pulsa Empezar.</p>'+botones
+          +'<p class="note">Puedes cambiarlo cuando quieras. No te preguntamos por ninguna discapacidad.</p>';
       }
     },
 

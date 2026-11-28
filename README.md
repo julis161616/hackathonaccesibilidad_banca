@@ -54,7 +54,7 @@ La frase que queremos poder decir al final:
 
 ### Flujo del prototipo
 
-1. **Preferencias**: "Letra grande y voz" o "Modo estándar". No se pregunta por ninguna discapacidad.
+1. **Preferencias**: tres opciones (letra grande y voz, contraste alto, modo estándar). Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
 2. **Catálogo**: tres préstamos ficticios (personal, coche, reforma).
 3. **Importe y plazo**: botones +/− de 500 €, plazos de 24 a 72 meses y cuota grande que se actualiza al momento.
 4. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado.
@@ -63,7 +63,7 @@ La frase que queremos poder decir al final:
 7. **Continuar en el móvil** (solo en ordenador): NaviLens (marcador), QR para la demo y código de 6 dígitos que lee el lector de pantalla. Hay salida "Terminar en este ordenador".
 8. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
 
-**Modo rápido** (casilla en la primera pantalla o `#demo` en la URL): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
+**Modo rápido** (solo con `#demo` al final de la URL; no aparece en la pantalla): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
 
 ### Decisiones de accesibilidad
 
