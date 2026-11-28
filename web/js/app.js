@@ -83,14 +83,14 @@
 
   /* ---------- voz: siempre desde un botón, nunca sola ---------- */
   /* Anuncio de lo que la persona acaba de elegir o confirmar.
-     Solo suena si el perfil tiene voz (S.voice) y siempre como respuesta a un botón que ha pulsado.
+     Solo suena si la persona ya ha pulsado Escuchar (S.vozActiva) y siempre como respuesta a un botón que ha pulsado.
      Se llama DESPUÉS de render(): render() cancela la voz, y el retraso corto evita que Chrome
      se trague el habla justo después de cancel(). Si se pulsa otra cosa antes, solo suena el último.
      No se escribe en ninguna región aria-live: el lector de pantalla ya lee la pantalla nueva. */
   var annT=null;
   function announce(text){
     clearTimeout(annT);
-    if(!S.voice || !synth || !text) return;
+    if(!S.vozActiva || !synth || !text) return;
     annT=setTimeout(function(){ annT=null; speak(text); }, 150);
   }
   function eurosMes(){ return PA.eur(PA.calc().c)+' euros al mes'; }
@@ -120,21 +120,14 @@
     var L, term, id;
     stopVoice();
     if(a==='pref'){ PA.setPerfil(v); applyPrefs(); render(false);
-<<<<<<< HEAD
       var elegido=main.querySelector('[data-act=pref][data-v="'+v+'"]'); if(elegido) elegido.focus({preventScroll:true});
       announce('Has elegido '+PA.perfil().nombre+'. Cuando te guste, pulsa Empezar.'); }
     else if(a==='prod'){ S.prod=PA.PRODS.filter(function(p){ return p.id===v; })[0]; go('importe');
       announce('Has elegido '+S.prod.n.toLowerCase()+'. Ahora elige cuánto necesitas y en cuántos meses.'); }
-    else if(a==='imp'){ S.imp=Math.min(20000,Math.max(1000,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte();
+    else if(a==='imp'){ S.imp=Math.min(PA.IMP_MAX,Math.max(PA.IMP_MIN,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte();
       announce(PA.grp(S.imp)+' euros. Pagarás '+eurosMes()+'.'); }
     else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk();
       announce('Entendido. '+L[S.ti].ac.replace(/ €/g,' euros').replace(/ %/g,' por ciento')+' Pulsa Confirmo o Volver.'); }
-=======
-      var elegido=main.querySelector('[data-act=pref][data-v="'+v+'"]'); if(elegido) elegido.focus({preventScroll:true}); }
-    else if(a==='prod'){ S.prod=PA.PRODS.filter(function(p){ return p.id===v; })[0]; go('importe'); }
-    else if(a==='imp'){ S.imp=Math.min(PA.IMP_MAX,Math.max(PA.IMP_MIN,S.imp+parseInt(t.getAttribute('data-d'),10))); PA.updateImporte(); }
-    else if(a==='yes'){ L=PA.terms(); id=L[S.ti].id; PA.logica.entender(S.st,id); addLog(id,'comprension','Sí'); S.phase='a'; render(false); focusAsk(); }
->>>>>>> e773c1baeaa244c495c7027250655aedd109db9b
     else if(a==='repeat'){ L=PA.terms(); term=L[S.ti]; id=term.id; S.rep[id]=(S.rep[id]||0)+1; addLog(id,'comprension','Repítelo');
       $('fb').textContent='Te lo repito: '+term.cl; if(S.vozActiva) speak(term.cl); }
     else if(a==='alt'){ L=PA.terms(); id=L[S.ti].id; S.expl[id]=(S.expl[id]||0)+1; S.shown[id]=true; addLog(id,'comprension','Explícamelo de otra forma'); render(false);
@@ -150,30 +143,20 @@
     else if(a==='newsms'){ S.sms=String(Math.floor(100000+Math.random()*900000)); var c=$('code'); if(c){ c.value=S.sms.slice(0,3)+' '+S.sms.slice(3); } refreshNext(); msg.textContent='Código nuevo enviado (simulado).'; }
   });
   main.addEventListener('change',function(e){
-<<<<<<< HEAD
+    stopVoice();
     if(e.target && e.target.name==='plazo'){ S.plazo=parseInt(e.target.value,10); PA.updateImporte();
       announce('Has elegido '+S.plazo+' meses. Pagarás '+eurosMes()+'.'); }
-=======
-    stopVoice();
-    if(e.target && e.target.name==='plazo'){ S.plazo=parseInt(e.target.value,10); PA.updateImporte(); }
-    if(e.target && e.target.id==='impIn'){ var r=PA.commitImporte(); if(r!==null) msg.textContent=r; }
->>>>>>> e773c1baeaa244c495c7027250655aedd109db9b
+    if(e.target && e.target.id==='impIn'){ var r=PA.commitImporte(); if(r!==null){ msg.textContent=r; } else { announce(PA.grp(S.imp)+' euros. Pagarás '+eurosMes()+'.'); } }
   });
   main.addEventListener('input',function(e){ stopVoice(); if(e.target && e.target.id==='code') refreshNext(); });
   main.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='impIn'){ e.preventDefault(); var r=PA.commitImporte(); if(r!==null) msg.textContent=r; } });
   nextB.addEventListener('click',goNext);
   backB.addEventListener('click',goBack);
-<<<<<<< HEAD
-  listenB.addEventListener('click',function(){ clearTimeout(annT); speak(main.innerText, true); });
-  prefB.addEventListener('click',function(){ PA.setPerfil(S.large ? 'estandar' : 'grande'); applyPrefs(); render(false);
-    announce('Letra grande y voz activadas.'); });
-=======
   listenB.addEventListener('click',function(){
-    S.vozActiva=true;   // quien pulsa Escuchar también oye "Repítelo" y "Explícamelo"; nadie oye nada sin pedirlo
+    clearTimeout(annT); S.vozActiva=true;   // quien pulsa Escuchar también oye "Repítelo" y "Explícamelo"; nadie oye nada sin pedirlo
     var sc=SCREENS[S.step]; speak(sc.voz ? sc.voz() : main.innerText, true);
   });
   prefB.addEventListener('click',function(){ PA.setPerfil(S.large ? 'estandar' : 'grande'); applyPrefs(); render(false); });
->>>>>>> e773c1baeaa244c495c7027250655aedd109db9b
   window.addEventListener('resize',fitBar);
 
   /* ---------- arranque ---------- */
