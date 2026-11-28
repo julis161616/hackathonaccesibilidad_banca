@@ -13,7 +13,8 @@
  *
  * Ajustes que existen ahora:
  *   large  true = letra grande (28 px, respeta el tamaño del navegador)
- *   voice  true = muestra el botón "Escuchar" (la voz solo suena al pulsarlo)
+ *   voice  true = muestra el botón "Escuchar" y la voz anuncia lo que eliges o confirmas
+ *          (la voz solo suena al pulsar un botón, nunca sola; ver announce() en js/app.js)
  *   hc     true = contraste alto (amarillo sobre negro). También se activa solo con prefers-contrast: more
  *
  * Ideas para hablar con el equipo (no están activadas):
