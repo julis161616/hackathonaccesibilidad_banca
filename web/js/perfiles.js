@@ -13,7 +13,7 @@
  *
  * Ajustes que existen ahora:
  *   large  true = letra grande (28 px, respeta el tamaño del navegador)
- *   (El botón "Escuchar" está SIEMPRE, en todos los perfiles: no es un ajuste.)
+ *   (El botón "Repetir" está SIEMPRE, en todos los perfiles: no es un ajuste.)
  *   hc     true = contraste alto (amarillo sobre negro). También se activa solo con prefers-contrast: more
  *
  * Ideas para hablar con el equipo (no están activadas):

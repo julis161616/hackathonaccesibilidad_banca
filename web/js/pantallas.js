@@ -62,7 +62,7 @@
             +(sel?'<span class="d"><strong>✔ Seleccionado</strong></span>':'')+'</span></button>';
         }).join('');
         return '<p class="lead">Toca una opción para ver cómo queda. Cuando te guste, pulsa Empezar.</p>'+botones
-          +'<p class="note"><strong>En todas las opciones puedes pulsar Escuchar</strong> para que te lean cada pantalla en voz alta.</p>'
+          +'<p class="note"><strong>La voz te lee cada pantalla sola.</strong> Puedes apagarla con el botón «Voz» de arriba, y pulsar «Repetir» para oírla otra vez.</p>'
           +'<p class="note">Puedes cambiarlo cuando quieras. No te preguntamos por ninguna discapacidad.</p>';
       }
     },

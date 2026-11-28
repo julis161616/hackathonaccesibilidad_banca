@@ -15,7 +15,10 @@
   <header class="brandbar">
     <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="currentColor"/><g fill="none" stroke="var(--head)" stroke-width="4.5"><circle cx="18" cy="24" r="9"/><circle cx="30" cy="24" r="9"/></g></svg></span>
     <span class="logo-name">Banco Ejemplo<span class="logo-sub">Préstamos</span></span>
-    <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Aa, letra grande" title="Letra grande">Aa</button>
+    <div class="tools">
+      <button id="autoBtn" type="button" class="pbtn" role="switch" aria-checked="true" aria-label="Voz automática: lee cada pantalla sola">Voz: sí</button>
+      <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Aa, letra grande" title="Letra grande">Aa</button>
+    </div>
   </header>
   <div class="stepline">
     <p id="steptxt" class="step" aria-hidden="true"></p>
@@ -29,7 +32,7 @@
     <button id="next" type="button" class="primary">Continuar</button>
     <div class="row">
       <button id="back" type="button" class="secondary">Atrás</button>
-      <button id="listen" type="button" class="secondary" aria-label="Escuchar esta pantalla">Escuchar</button>
+      <button id="listen" type="button" class="secondary" aria-label="Repetir lo que se ve en voz alta">Repetir</button>
     </div>
   </footer>
 </div>
