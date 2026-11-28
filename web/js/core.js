@@ -9,6 +9,7 @@
     {id:'reforma',  n:'Préstamo para reforma', d:'Para obras en tu casa',           tin:6.5}
   ];
   PA.PLAZOS = [24,36,48,60,72];
+  PA.IMP_MIN = 1000; PA.IMP_MAX = 20000;
 
   PA.$ = function(id){ return document.getElementById(id); };
   /* Ordenador = puntero preciso con hover. No depende del ancho: ampliar la pantalla no cambia el recorrido. */
@@ -24,7 +25,7 @@
 
   /* Estado de la sesión (en memoria; no se guarda nada de la persona) */
   PA.S = {
-    perfil:'estandar', large:false, voice:false, hc:false, demo:false,
+    perfil:'estandar', large:false, hc:false, demo:false, vozActiva:false,
     prod:PA.PRODS[0], imp:8000, plazo:48,
     step:'pref', ti:0, phase:'q',
     st:{}, expl:{}, rep:{}, shown:{}, log:[],
@@ -52,7 +53,7 @@
       var d=JSON.parse(atob(txt.replace(/-/g,'+').replace(/_/g,'/')));
       var prod=PA.PRODS.filter(function(p){ return p.id===d.p; })[0];
       if(!prod) return false;
-      if(typeof d.i!=='number' || d.i<1000 || d.i>20000 || d.i%500!==0) return false;
+      if(typeof d.i!=='number' || d.i<PA.IMP_MIN || d.i>PA.IMP_MAX || d.i%100!==0) return false;
       if(PA.PLAZOS.indexOf(d.n)<0 || !Array.isArray(d.c)) return false;
       var S=PA.S;
       S.prod=prod; S.imp=d.i; S.plazo=d.n; S.demo=(d.d===1);

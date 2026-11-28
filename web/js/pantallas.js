@@ -18,14 +18,25 @@
   /* ---- ayudas de pantalla ---- */
   PA.updateImporte = function(){
     var k=PA.calc();
-    $('imp').textContent=grp(S.imp)+' euros';
-    $('impDown').disabled=S.imp<=1000; $('impUp').disabled=S.imp>=20000;
+    $('impIn').value=grp(S.imp);
+    $('impDown').disabled=S.imp<=PA.IMP_MIN; $('impUp').disabled=S.imp>=PA.IMP_MAX;
     PA.PLAZOS.forEach(function(n){
       var lb=$('lb'+n), inp=lb.querySelector('input');
       inp.checked=(S.plazo===n); lb.classList.toggle('sel',S.plazo===n);
     });
     $('res').innerHTML='<span class="k">Pagas cada mes</span><span class="v">'+eur(k.c)+' € al mes</span>'
       +'<span class="s">En total pagas '+eur(k.tot)+' €. De ellos, '+eur(k.int)+' € son intereses.</span>';
+  };
+
+  /* Cantidad escrita por la persona: se queda en el rango y de 100 en 100, y se le dice si se ha ajustado. */
+  PA.commitImporte = function(){
+    var inp=$('impIn'), txt=String(inp.value).split(',')[0].replace(/\D/g,'');
+    if(!txt){ PA.updateImporte(); return 'Escribe solo números. Se queda en '+grp(S.imp)+' euros.'; }
+    var n=parseInt(txt,10), aj=Math.round(n/100)*100;
+    if(n===S.imp){ PA.updateImporte(); return null; }   // ya estaba aplicado (Enter y luego salir del campo): no se toca el aviso
+    aj=Math.min(PA.IMP_MAX, Math.max(PA.IMP_MIN, aj));
+    S.imp=aj; PA.updateImporte();
+    return (aj!==n) ? 'Cantidad ajustada a '+grp(aj)+' euros. Se puede de '+grp(PA.IMP_MIN)+' a '+grp(PA.IMP_MAX)+', de 100 en 100.' : '';
   };
 
   PA.drawQR = function(){
@@ -50,6 +61,7 @@
             +(sel?'<span class="d"><strong>✔ Seleccionado</strong></span>':'')+'</span></button>';
         }).join('');
         return '<p class="lead">Toca una opción para ver cómo queda. Cuando te guste, pulsa Empezar.</p>'+botones
+          +'<p class="note"><strong>En todas las opciones puedes pulsar Escuchar</strong> para que te lean cada pantalla en voz alta.</p>'
           +'<p class="note">Puedes cambiarlo cuando quieras. No te preguntamos por ninguna discapacidad.</p>';
       }
     },
@@ -60,10 +72,15 @@
     },
 
     importe:{ title:function(){ return '¿Cuánto necesitas y en cuánto tiempo?'; }, next:'Continuar',
+      /* Lo que lee la voz: el estado actual, sin darlo por decidido y sin cifras que aún pueden cambiar. */
+      voz:function(){ return '¿Cuánto necesitas y en cuánto tiempo? Ahora mismo tienes '+eur(S.imp)+' euros a '+S.plazo+' meses. '
+        +'Puedes cambiar la cantidad escribiéndola o con los botones más y menos, y elegir el plazo. Cuando lo tengas, pulsa Continuar.'; },
       html:function(){ return ''
-        +'<div class="grp"><p class="lab" id="implab">¿Cuánto dinero necesitas?</p><div class="stepper">'
+        +'<div class="grp"><label class="lab" for="impIn">¿Cuánto dinero necesitas?</label>'
+        +'<div class="amountrow"><input id="impIn" class="amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="imphelp"><span class="unit">euros</span></div>'
+        +'<p class="note" id="imphelp" style="margin:.4rem 0 .7rem">Escribe la cantidad o usa los botones. De '+grp(PA.IMP_MIN)+' a '+grp(PA.IMP_MAX)+' euros.</p>'
+        +'<div class="stepper">'
         +'<button type="button" class="sq" id="impDown" data-act="imp" data-d="-500" aria-label="500 euros menos">−</button>'
-        +'<output id="imp" aria-labelledby="implab"></output>'
         +'<button type="button" class="sq" id="impUp" data-act="imp" data-d="500" aria-label="500 euros más">+</button></div></div>'
         +'<fieldset class="grp"><legend>¿En cuántos meses lo pagas?</legend><div class="chips">'
         +PA.PLAZOS.map(function(n){ return '<label class="choice" id="lb'+n+'"><input type="radio" name="plazo" value="'+n+'"><span class="t">'+n+' meses</span></label>'; }).join('')
