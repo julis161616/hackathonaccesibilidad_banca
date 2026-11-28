@@ -23,7 +23,10 @@
     return ids.length>0 && ids.every(function(id){ return st[id]==='confirmado'; });
   }
 
-  var L={calc:calc, nuevoEstado:nuevoEstado, entender:entender, confirmar:confirmar, volver:volver, puedeFirmar:puedeFirmar};
+  /* De cada 100 € que se devuelven, cuántos son intereses (enteros que suman 100) */
+  function repartoCada100(tot, int){ var i=Math.round(int/tot*100); return {intereses:i, capital:100-i}; }
+
+  var L={repartoCada100:repartoCada100, calc:calc, nuevoEstado:nuevoEstado, entender:entender, confirmar:confirmar, volver:volver, puedeFirmar:puedeFirmar};
   if(typeof module!=='undefined' && module.exports) module.exports=L;
   else { root.PA=root.PA||{}; root.PA.logica=L; }
 })(typeof window!=='undefined' ? window : this);

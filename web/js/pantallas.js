@@ -12,7 +12,7 @@
   'use strict';
   var PA=window.PA, S=PA.S, $=PA.$, eur=PA.eur, pct=PA.pct, grp=PA.grp;
 
-  PA.NAMES = {pref:'Preferencias', catalogo:'Elegir préstamo', importe:'Importe y plazo', contrato:'Contrato',
+  PA.NAMES = {pref:'Preferencias', importe:'Importe y plazo', contrato:'Contrato',
               revision:'Revisión', resumen:'Resumen', movil:'Seguir en el móvil', firma:'Firma', fin:'Hecho'};
 
   /* ---- ayudas de pantalla ---- */
@@ -24,8 +24,9 @@
       var lb=$('lb'+n), inp=lb.querySelector('input');
       inp.checked=(S.plazo===n); lb.classList.toggle('sel',S.plazo===n);
     });
-    $('res').innerHTML='<span class="k">Pagas cada mes</span><span class="v">'+eur(k.c)+' € al mes</span>'
-      +'<span class="s">En total pagas '+eur(k.tot)+' €. De ellos, '+eur(k.int)+' € son intereses.</span>';
+    $('cuotaTxt').textContent='Pagas '+eur(k.c)+' € al mes';
+    $('res').innerHTML='<span class="vh">Pagas cada mes '+eur(k.c)+' euros. </span><span class="k">En total devolverás</span><span class="v">'+eur(k.tot)+' €</span>'
+      +'<span class="s">De ellos, '+eur(k.int)+' € son intereses.</span>';
   };
 
   /* Cantidad escrita por la persona: se queda en el rango y de 100 en 100, y se le dice si se ha ajustado. */
@@ -66,16 +67,13 @@
       }
     },
 
-    catalogo:{ title:function(){ return '¿Qué préstamo quieres?'; }, noNext:true,
-      html:function(){ return PA.PRODS.map(function(p){
-        return '<button type="button" class="choice" data-act="prod" data-v="'+p.id+'"><span><span class="t">'+p.n+'</span><span class="d">'+p.d+'. Interés fijo del '+pct(p.tin)+' %.</span></span></button>'; }).join(''); }
-    },
-
     importe:{ title:function(){ return '¿Cuánto necesitas y en cuánto tiempo?'; }, next:'Continuar',
       /* Lo que lee la voz: el estado actual, sin darlo por decidido y sin cifras que aún pueden cambiar. */
       voz:function(){ return '¿Cuánto necesitas y en cuánto tiempo? Ahora mismo tienes '+eur(S.imp)+' euros a '+S.plazo+' meses. '
         +'Puedes cambiar la cantidad escribiéndola o con los botones más y menos, y elegir el plazo. Cuando lo tengas, pulsa Continuar.'; },
       html:function(){ return ''
+        +'<p class="sub">'+S.prod.n+'. Interés fijo del '+pct(S.prod.tin)+' %.</p>'
+        +'<div class="cuotabar" aria-hidden="true"><span id="cuotaTxt"></span></div>'
         +'<div class="grp"><label class="lab" for="impIn">¿Cuánto dinero necesitas?</label>'
         +'<div class="amountrow"><input id="impIn" class="amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="imphelp"><span class="unit">euros</span></div>'
         +'<p class="note" id="imphelp" style="margin:.4rem 0 .7rem">Escribe la cantidad o usa los botones. De '+grp(PA.IMP_MIN)+' a '+grp(PA.IMP_MAX)+' euros.</p>'
@@ -121,11 +119,14 @@
     },
 
     resumen:{ title:function(){ return 'Esto es lo que has contratado'; }, next:'Continuar',
-      html:function(){ var k=PA.calc();
+      html:function(){ var k=PA.calc(), r=PA.logica.repartoCada100(k.tot,k.int);
         return '<p class="lead">Resumen en lenguaje claro.</p>'
         +'<div class="fact"><span class="k">Recibes</span><span class="v">'+eur(S.imp)+' euros</span></div>'
         +'<div class="fact"><span class="k">Pagas cada mes</span><span class="v">'+eur(k.c)+' euros</span><span class="s">durante '+k.n+' meses</span></div>'
         +'<div class="fact"><span class="k">En total pagas</span><span class="v">'+eur(k.tot)+' euros</span><span class="s">De ellos, '+eur(k.int)+' euros son intereses</span></div>'
+        +'<div class="fact"><span class="k">De cada 100 € que devuelves</span><span class="v">'+r.intereses+' € son intereses</span><span class="s">Los otros '+r.capital+' € son el dinero que te prestan.</span>'
+        +'<div class="reparto" aria-hidden="true"><span class="rc" style="width:'+r.capital+'%"></span><span class="ri" style="width:'+r.intereses+'%"></span></div>'
+        +'<div class="leyenda" aria-hidden="true"><span><i class="sw sc"></i> Préstamo '+r.capital+' €</span><span><i class="sw si"></i> Intereses '+r.intereses+' €</span></div></div>'
         +'<div class="fact"><span class="k">Si te retrasas</span><span class="s">Se cobra un interés extra del '+pct(k.dem)+' % anual solo sobre lo que debes.</span></div>'
         +'<p class="note"><strong>El documento que vale legalmente es el contrato original</strong> que emite el banco. Este resumen te ayuda a entenderlo.</p>'; }
     },

@@ -1,16 +1,9 @@
-/* Diseño y componentes. Los colores de marca están en theme.css (aquí solo se usan las variables).
-   Dos composiciones:
-     - MÓVIL (por defecto): una columna, botones grandes, barra de acciones fija abajo.
-     - ORDENADOR (ventana ancha, ≥ 64em): cabecera a todo lo ancho, contenido a la izquierda
-       y panel de acciones a la derecha.
-   La composición depende del ancho (al ampliar al 200 % se pasa a la de móvil, como pide WCAG 1.4.10),
-   pero el RECORRIDO no: PA.desktop (core.js) usa el tipo de puntero, así que el zoom no quita ni añade pasos. */
+/* Diseño y componentes. Los colores de marca están en theme.css (aquí solo se usan las variables). */
   :root{
     --page:var(--page-bg); --panel:var(--panel-bg);
-    --fg:var(--text); --muted:var(--text-muted); --card:var(--card-bg);
-    --btn:var(--brand); --btnfg:var(--brand-contrast); --soft:var(--brand-soft); --accent:var(--brand);
-    --head:var(--header-bg); --headfg:var(--header-fg); --headfocus:var(--header-focus);
-    --ok:#0a5c2e; --demobg:#fff0a3; --demofg:#000;
+    --fg:var(--text); --muted:var(--text-muted); --card:#f1f4fa;
+    --btn:var(--brand); --btnfg:var(--brand-contrast); --soft:var(--brand-soft);
+    --ok:#0a5c2e; --focus:#0b3d91; --demobg:#fff0a3; --demofg:#000;
   }
   /* Contraste alto automático (sistema en modo oscuro o contraste alto). No depende del tema de marca. */
   body.hc{
@@ -18,48 +11,35 @@
     --btn:#ffe600; --btnfg:#000000; --soft:#262600; --ok:#7dff9b; --focus:#00e5ff;
     --demobg:#ffffff; --demofg:#000;
   }
-  /* Piezas nuevas del diseño, adaptadas al contraste alto (sin cambiar sus colores). */
-  body.hc{--accent:var(--fg); --head:var(--panel); --headfg:var(--fg); --headfocus:var(--focus); --shadow:none}
-
   html{font-size:112.5%;-webkit-text-size-adjust:100%}      /* modo estándar: 18 px */
   html.large{font-size:175%}                                   /* letra grande: 28 px (respeta el tamaño del navegador) */
   *{box-sizing:border-box}
   body{margin:0;background:var(--page);color:var(--fg);overflow-wrap:anywhere;font-family:var(--font);line-height:1.45}
-  .app{max-width:36rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .app{max-width:34rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
   .demo{margin:0;padding:.35rem 1rem;background:var(--demobg);color:var(--demofg);font-weight:700;font-size:.8rem;text-align:center}
-
-  /* ---------- cabecera ---------- */
-  .brandbar{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;background:var(--head);color:var(--headfg)}
-  body.hc .brandbar{border-bottom:3px solid var(--line)}
-  .logo-mark{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--headfg);color:var(--head);
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;letter-spacing:-.02em}
-  .logo-name{font-weight:700;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
-  .logo-sub{display:block;font-weight:500;font-size:.8rem;opacity:1}
-  .pbtn{margin-left:auto;flex:none;min-height:2.6rem;min-width:3rem;padding:.15rem .7rem;border:2px solid var(--headfg);border-radius:999px;background:transparent;
-    color:var(--headfg);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
-  .pbtn[aria-pressed="true"]{background:var(--headfg);color:var(--head)}
-  .brandbar .pbtn:focus-visible{outline-color:var(--headfocus)}
-
-  .stepline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin:.8rem 1rem 0}
+  .brandbar{display:flex;align-items:center;gap:.6rem;padding:.45rem 1rem;background:var(--panel);border-bottom:3px solid var(--line)}
+  .logo-mark{flex:none;width:2.2rem;height:2.2rem;border-radius:.7rem;background:var(--btn);color:var(--btnfg);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+  .logo-name{font-weight:800;font-size:1.05rem;line-height:1.1}
+  .logo-sub{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}
+  .stepline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin:.5rem 1rem 0}
   .step{margin:0;font-weight:700;font-size:.9rem;color:var(--muted)}
-
-  /* ---------- contenido ---------- */
-  main{flex:1;margin:.5rem 1rem 1rem;padding:1.1rem 1rem;background:var(--panel);border-radius:calc(var(--radius) * 1.25);box-shadow:var(--shadow)}
-  body.hc main{border:3px solid var(--line)}
-  h1{font-size:1.4rem;line-height:1.2;margin:.1rem 0 .8rem;letter-spacing:-.01em;font-weight:800}
+  .pbtn{margin-left:auto;flex:none;min-height:2.4rem;min-width:2.8rem;padding:.15rem .5rem;border:3px solid var(--line);border-radius:var(--radius);background:transparent;
+    color:var(--fg);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .pbtn[aria-pressed="true"]{background:var(--fg);color:var(--panel)}
+  main{flex:1;margin:.5rem 1rem 1rem;padding:1rem;background:var(--panel);border:3px solid var(--line);border-radius:var(--radius)}
+  h1{font-size:1.35rem;line-height:1.2;margin:.2rem 0 .8rem}
   h1:focus,.ask:focus{outline:none}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .lead{margin:0 0 1rem;color:var(--muted)}
   .sub{margin:-.4rem 0 .8rem;font-weight:700;color:var(--muted)}
   button{font:inherit}
-  /* Foco: anillo grueso y oscuro (14:1 sobre el fondo); en contraste alto, cian. */
-  button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:4px solid var(--focus);outline-offset:3px}
-
-  .choice{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;padding:.85rem 1rem;margin:0 0 .6rem;min-height:3.2rem;
-    border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg);cursor:pointer}
+  button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:5px solid var(--focus);outline-offset:3px}
+  .choice{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;padding:.8rem 1rem;margin:0 0 .6rem;min-height:3rem;
+    border:3px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg);cursor:pointer}
   .choice .t{display:block;font-weight:800;font-size:1.15rem}
   .choice .d{display:block;font-size:1rem;color:var(--muted)}
-  .choice.sel{border:4px solid var(--accent);padding:calc(.85rem - 2px) calc(1rem - 2px);background:var(--soft)}
+  .choice.sel{border-width:6px;padding:calc(.8rem - 3px) calc(1rem - 3px);background:var(--soft)}
   .choice input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;flex:none;accent-color:var(--btn)}
   .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:0 0 .8rem}
   .chips .choice{margin:0;align-items:center}
@@ -69,94 +49,48 @@
   .stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
   .amountrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
   .amount{flex:1 1 8rem;min-width:0;min-height:3.4rem;padding:.3rem .6rem;font:inherit;font-size:1.8rem;font-weight:800;text-align:center;
-    border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg)}
+    border:3px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg)}
   .unit{font-size:1.4rem;font-weight:800}
-  .stepper output{grid-column:1 / -1;order:-1;text-align:center;font-weight:800;font-size:1.9rem;line-height:1.1;color:var(--accent)}
-  .sq{width:100%;min-height:3.2rem;border:2px solid var(--accent);border-radius:999px;background:var(--panel);color:var(--accent);
+  .stepper output{grid-column:1 / -1;order:-1;text-align:center;font-weight:800;font-size:1.8rem;line-height:1.1}
+  .sq{width:100%;min-height:3rem;border:3px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--fg);
     font-size:2rem;font-weight:800;cursor:pointer;line-height:1}
   .sq:disabled{opacity:.4;cursor:default}
-
-  .fact{border:1px solid var(--line);border-left:8px solid var(--accent);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 .7rem;background:var(--card)}
-  body.hc .fact{border-width:3px 3px 3px 12px}
+  .fact{border:3px solid var(--line);border-left:12px solid var(--btn);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 .7rem;background:var(--card)}
   .fact .k{display:block;font-size:1rem;color:var(--muted);font-weight:700}
   .fact .v{display:block;font-size:1.6rem;font-weight:800;line-height:1.2}
   .fact .s{display:block;font-size:1.05rem}
   .fact.alt{border-left-style:dashed}
-  details{border:2px solid var(--line);border-radius:var(--radius);margin:0 0 .7rem;background:var(--card)}
-  summary{padding:.65rem .9rem;font-weight:800;cursor:pointer;min-height:2.9rem;color:var(--accent)}
-  details .in{padding:0 1rem 1rem;color:var(--fg)}
+  details{border:3px solid var(--line);border-radius:var(--radius);margin:0 0 .7rem;background:var(--card)}
+  summary{padding:.6rem .9rem;font-weight:800;cursor:pointer;min-height:2.8rem}
+  details .in{padding:0 1rem 1rem}
   .note{font-size:.95rem;color:var(--muted);margin:.8rem 0 0}
-  .qr{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:.6rem;text-align:center;color:#000}
+  .qr{background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem;text-align:center;color:#000}
   .qr svg{display:block;width:100%;max-width:12rem;height:auto;margin:0 auto}
-  .navi{border:3px dashed var(--line);border-radius:var(--radius);padding:1rem;margin:0 0 .9rem;text-align:center;font-weight:800;font-size:1.15rem}
-  input.code{width:100%;min-height:3rem;padding:.5rem .8rem;font:inherit;font-size:1.4rem;font-weight:800;letter-spacing:.15em;
-    border:2px solid var(--line);border-radius:.8rem;background:var(--panel);color:var(--fg)}
+  .navi{border:3px dashed var(--line);border-radius:1rem;padding:1rem;margin:0 0 .9rem;text-align:center;font-weight:800;font-size:1.15rem}
+  input.code{width:100%;min-height:2.8rem;padding:.5rem .8rem;font:inherit;font-size:1.4rem;font-weight:800;letter-spacing:.15em;
+    border:3px solid var(--line);border-radius:.8rem;background:var(--panel);color:var(--fg)}
   .st{font-weight:800}
   .list{list-style:none;margin:0 0 .8rem;padding:0}
-  .list li{border:2px solid var(--line);border-radius:var(--radius);padding:.6rem .9rem;margin:0 0 .5rem;background:var(--card)}
+  .list li{border:3px solid var(--line);border-radius:var(--radius);padding:.6rem .9rem;margin:0 0 .5rem;background:var(--card)}
   .list .nm{font-weight:800;display:block}
   .steps{margin:0 0 1rem;padding-left:1.4rem;font-size:1.05rem}
   .steps li{margin:0 0 .4rem;padding-left:.2rem}
   .fb{min-height:1.4rem;margin:.4rem 0 .6rem;font-weight:700}
   .log{font-size:.9rem;margin:0;padding-left:1.1rem}
-
-  /* ---------- barra de acciones (móvil: fija abajo) ---------- */
-  .bar{position:sticky;bottom:0;z-index:2;background:var(--panel);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;box-shadow:0 -4px 16px rgba(0,30,80,.12);border-radius:1.25rem 1.25rem 0 0}
-  body.hc .bar{border-top:3px solid var(--line);box-shadow:none;border-radius:0}
-  .bar .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.5rem}
-  .primary,.secondary{min-height:3.4rem;width:100%;border-radius:999px;font-weight:800;font-size:1.05rem;cursor:pointer;
-    border:2px solid var(--accent);padding:.35rem 1rem;overflow-wrap:break-word}
+  .bar{position:sticky;bottom:0;background:var(--panel);border-top:3px solid var(--line);padding:.5rem 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .bar .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.4rem}
+  .primary,.secondary{min-height:2.8rem;width:100%;border-radius:var(--radius);font-weight:800;font-size:1rem;cursor:pointer;
+    border:3px solid var(--line);padding:.3rem .6rem;overflow-wrap:break-word}
   .primary{background:var(--btn);color:var(--btnfg);border-color:var(--btn);margin:0 0 .6rem}
   body.hc .primary{border-color:#fff}
-  .secondary{background:var(--panel);color:var(--accent);font-size:1rem}
-  .secondary.inmain{margin:0 0 .6rem;min-height:3rem}
+  .secondary{background:transparent;color:var(--fg);font-size:.95rem}
+  .secondary.inmain{margin:0 0 .6rem}
   .primary:disabled,.secondary:disabled{opacity:.4;cursor:default}
   .bar .primary{margin:0}
   .msg{margin:0;font-size:.95rem;font-weight:600}
   .msg:empty{display:none}
   [hidden]{display:none!important}
   @media (max-height:480px){.bar{position:static}}
-
-  @media (hover:hover){
-    .choice:hover{border-color:var(--accent)}
-    .primary:not(:disabled):hover{filter:brightness(1.12)}
-    .secondary:not(:disabled):hover,.sq:not(:disabled):hover{background:var(--soft)}
-  }
-
-  /* ---------- ORDENADOR: ventana ancha ----------
-     En em de la página (16 px): 64em = 1024 px. Con zoom al 200 % en una pantalla
-     de 1920 px quedan 960 px y se usa la composición de móvil (sin scroll horizontal). */
-  @media (min-width:64em){
-    .app{max-width:none;display:grid;align-content:start;
-      grid-template-columns:minmax(1.5rem,1fr) minmax(0,40rem) minmax(16rem,20rem) minmax(1.5rem,1fr);
-      grid-template-rows:auto auto auto 1fr;column-gap:1.5rem;
-      grid-template-areas:"demo demo demo demo" "head head head head" ". main step ." ". main bar ."}
-    .demo{grid-area:demo}
-    .brandbar{grid-area:head;padding:.9rem max(1.5rem, calc((100% - 61.5rem) / 2))}
-    .logo-mark{width:2.6rem;height:2.6rem;font-size:1.1rem}
-    .logo-name{font-size:1.2rem}
-    main{grid-area:main;margin:1.5rem 0 2rem;padding:2rem 2.2rem}
-    h1{font-size:1.75rem;margin-bottom:1rem}
-    .stepline{grid-area:step;margin:1.5rem 0 .6rem}
-    .step{font-size:1rem}
-    /* Panel de acciones a la derecha, sigue a la vista al desplazar. */
-    .bar{grid-area:bar;align-self:start;position:sticky;top:1rem;bottom:auto;padding:1.2rem;border-radius:calc(var(--radius) * 1.25);
-      box-shadow:var(--shadow);gap:.6rem}
-    body.hc .bar{border:3px solid var(--line);border-radius:var(--radius)}
-    .bar .row{grid-template-columns:minmax(0,1fr)!important}
-    .primary,.secondary{min-height:3rem}
-    /* Las opciones se ponen en dos columnas cuando caben. */
-    .chips{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
-  }
-  /* Letra grande en ordenador: una sola columna ancha, para que el texto no quede estrecho. */
-  @media (min-width:64em){
-    html.large .app{max-width:60rem;margin:0 auto;display:flex}
-    html.large .brandbar{padding:.9rem 1.5rem}
-    html.large main{margin:1rem 1.5rem}
-    html.large .stepline{margin:1rem 1.5rem 0}
-    html.large .bar{position:sticky;top:auto;bottom:0;border-radius:1.25rem 1.25rem 0 0}
-  }
   /* Pantalla muy estrecha con letra grande: se reduce lo fijo (cabecera y botones) para no partir palabras */
   @media (max-width:420px){
     html.large .logo-mark{width:1.6rem;height:1.6rem;font-size:.7rem;border-radius:.4rem}
@@ -165,8 +99,6 @@
     html.large .pbtn{min-width:2.2rem;min-height:2rem;font-size:.8rem;padding:.1rem .3rem}
     html.large .bar .secondary{font-size:.75rem;padding:.2rem .2rem}
     html.large .bar .primary{font-size:.9rem}
-    html.large .primary,html.large .secondary{min-height:2.6rem}
-    html.large .bar{padding:.4rem .6rem;gap:.3rem}
     html.large .choice{padding:.5rem .6rem;gap:.5rem}
     html.large .choice.sel{padding:calc(.5rem - 3px) calc(.6rem - 3px)}
     html.large .choice .t{font-size:1rem}
@@ -174,3 +106,14 @@
     html.large .choice input{width:1.1rem;height:1.1rem}
   }
 
+  /* Cuota siempre visible mientras se elige importe y plazo */
+  .cuotabar{position:sticky;top:0;z-index:3;margin:0 0 .8rem;padding:.4rem .8rem;background:var(--panel);
+    border:3px solid var(--line);border-left:12px solid var(--btn);border-radius:var(--radius);font-weight:800;font-size:1.2rem;line-height:1.2}
+  /* "De cada 100 € que devuelves": barra con trama, no solo color */
+  .reparto{display:flex;height:1.6rem;border:3px solid var(--line);border-radius:.6rem;overflow:hidden;margin:.6rem 0 .4rem;background:var(--panel)}
+  .rc{display:block;height:100%;background:var(--btn)}
+  .ri{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--fg) 0 .25rem,var(--panel) .25rem .5rem)}
+  .leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.95rem;font-weight:700}
+  .sw{display:inline-block;width:1rem;height:1rem;border:2px solid var(--line);vertical-align:-.1em}
+  .sc{background:var(--btn)}
+  .si{background:repeating-linear-gradient(45deg,var(--fg) 0 .2rem,var(--panel) .2rem .4rem)}

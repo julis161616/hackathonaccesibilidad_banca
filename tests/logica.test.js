@@ -17,6 +17,19 @@ describe('cálculo del préstamo', () => {
   });
 });
 
+describe('de cada 100 € que se devuelven', () => {
+  it('8.000 € a 48 meses al 7 %: 13 son intereses y 87 el préstamo', () => {
+    const k = L.calc(8000, 7, 48);
+    expect(L.repartoCada100(k.tot, k.int)).toEqual({ intereses: 13, capital: 87 });
+  });
+  it('siempre suma 100', () => {
+    [[1000,7,24],[20000,6.5,72],[12300,6,36]].forEach(([c,t,n]) => {
+      const k = L.calc(c, t, n), r = L.repartoCada100(k.tot, k.int);
+      expect(r.intereses + r.capital).toBe(100);
+    });
+  });
+});
+
 describe('precheck con doble confirmación', () => {
   const ids = ['cuota', 'total'];
   it('no se puede firmar al empezar', () => {

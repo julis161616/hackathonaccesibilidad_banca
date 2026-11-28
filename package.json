@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "test": "vitest run",
-    "serve": "npx http-server web -p 4173 -c-1"
+    "serve": "npx http-server web -p 4173 -c-1",
+    "axe": "python tests/axe_check.py"
   },
   "devDependencies": {
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "axe-core": "^4.10.0"
   }
 }
