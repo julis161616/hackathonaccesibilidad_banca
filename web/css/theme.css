@@ -2,33 +2,51 @@
    TEMA · único archivo que hay que cambiar para vestir la demo con la
    identidad de un banco.
 
-   Estilo INSPIRADO en la banca digital española (Banco Sabadell, de forma
-   pública y genérica): cabecera blanca, azul vivo, texto azul marino, botones
-   en píldora y tarjetas redondeadas. NO usa su logo, su nombre como si fuera
-   su web ni ningún recurso de marca. Si el banco da permiso y su guía de marca,
-   sustituid los valores de abajo.
+   La app es un paso intermedio (middleware) entre la web de particulares
+   del banco y la firma, así que copia su lenguaje visual público para que
+   no se note el salto: fondo casi blanco, texto casi negro, un solo azul
+   como acento, tarjetas blancas con borde fino, botones en píldora y la
+   letra Libre Franklin (licencia OFL, guardada en vendor/fonts).
+   NO usa el logo ni el nombre del banco como si fuera su web: el logo va en
+   el <header> de index.html y lo pone el banco con su permiso.
 
-   Contrastes comprobados (WCAG 2.2): azul de marca sobre blanco 5,5 a 1;
-   texto sobre blanco 13,3 a 1; texto secundario sobre el fondo 6,4 a 1;
-   bordes de controles 5,4 a 1 (mín. 3); foco 16 a 1.
+   Contrastes comprobados (WCAG 2.2 AA):
+     texto #212121 sobre #fafafa ............. 15,4 a 1
+     texto secundario #5c5c5c sobre #fafafa .. 6,4 a 1
+     blanco sobre el azul #006dff ............ 4,5 a 1 (botón principal)
+     azul de texto #0a5fd6 sobre #fafafa ..... 5,6 a 1
+     bordes de controles #8a8a8a ............. 3,3 a 1 (mín. 3)
+     foco #003b8e sobre blanco ............... 10,4 a 1
    El modo de contraste alto (amarillo sobre negro) NO se toca desde aquí.
-   El logo está en el <header> de index.html.
    ===================================================================== */
+@font-face{
+  font-family:"Libre Franklin"; font-style:normal; font-weight:400 600; font-display:swap;
+  src:url(../vendor/fonts/libre-franklin-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Libre Franklin"; font-style:normal; font-weight:400 600; font-display:swap;
+  src:url(../vendor/fonts/libre-franklin-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 :root{
-  --brand:#0a68c4;            /* azul principal: botones y acentos */
-  --brand-contrast:#ffffff;   /* texto sobre el azul principal */
-  --brand-soft:#e8f2fc;       /* fondo suave de lo seleccionado */
-  --header-bg:#ffffff;        /* cabecera blanca */
-  --header-fg:#0b2f5c;
-  --header-focus:#001f4d;     /* foco dentro de la cabecera oscura */
-  --page-bg:#f1f5fa;          /* fondo de la página */
-  --panel-bg:#ffffff;         /* tarjetas y contenido */
-  --card-bg:#f4f8fd;          /* tarjetas dentro del contenido */
-  --text:#0b2f5c;
-  --text-muted:#4a5a72;
-  --line:#5b6b82;             /* bordes de controles */
-  --focus:#001f4d;            /* anillo de foco */
-  --radius:1rem;
-  --shadow:0 1px 2px rgba(0,30,80,.08),0 4px 16px rgba(0,30,80,.08);
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --brand:#006dff;            /* azul del banco: relleno del botón principal y de lo que avanza */
+  --brand-hover:#0057cc;      /* el mismo azul, más oscuro al pasar el ratón */
+  --brand-ink:#0a5fd6;        /* el azul cuando es texto o borde fino sobre claro */
+  --brand-contrast:#ffffff;   /* texto sobre el azul */
+  --brand-soft:#e6f0ff;       /* fondo de lo seleccionado y de la explicación */
+  --header-bg:#ffffff;
+  --header-fg:#212121;
+  --header-focus:#003b8e;
+  --page-bg:#fafafa;          /* fondo de la página */
+  --panel-bg:#ffffff;         /* tarjetas */
+  --card-bg:#fafafa;          /* bloques dentro de una tarjeta */
+  --text:#212121;
+  --text-muted:#5c5c5c;
+  --hairline:#e0e0e0;         /* bordes de tarjetas (decorativos) */
+  --line:#8a8a8a;             /* bordes de controles: 3:1 como mínimo */
+  --focus:#003b8e;            /* anillo de foco */
+  --radius:calc(1rem / 4.5 * 4);  /* 16 px como las tarjetas del banco (crece con la letra grande) */
+  --shadow:none;
+  --font:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }

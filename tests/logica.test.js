@@ -17,6 +17,29 @@ describe('cálculo del préstamo', () => {
   });
 });
 
+describe('cuadro de amortización', () => {
+  it('8.000 € a 48 meses: 48 cuotas iguales que suman el total y dejan la deuda a cero', () => {
+    const k = L.calc(8000, 7, 48), f = L.cuadro(8000, 7, 48);
+    const suma = (campo) => Math.round(f.reduce((a, x) => a + x[campo] * 100, 0)) / 100;
+    expect(f).toHaveLength(48);
+    expect(f.every(x => x.cuota === 191.57)).toBe(true);
+    expect(suma('cuota')).toBe(k.tot);
+    expect(suma('interes')).toBe(k.int);
+    expect(suma('capital')).toBe(8000);
+    expect(f[47].pendiente).toBe(0);
+  });
+  it('el primer mes los intereses son el 7 % anual de lo que se debe', () => {
+    expect(L.cuadro(8000, 7, 48)[0].interes).toBe(46.67);
+  });
+  it('cuadra con otros importes y plazos', () => {
+    [[1000,7,24],[20000,6.5,72],[12300,6,36]].forEach(([c,t,n]) => {
+      const f = L.cuadro(c, t, n);
+      expect(f[n - 1].pendiente).toBe(0);
+      expect(f.every(x => x.capital > 0 && x.interes >= 0)).toBe(true);
+    });
+  });
+});
+
 describe('de cada 100 € que se devuelven', () => {
   it('8.000 € a 48 meses al 7 %: 13 son intereses y 87 el préstamo', () => {
     const k = L.calc(8000, 7, 48);
@@ -52,6 +75,26 @@ describe('precheck con doble confirmación', () => {
     const st = L.nuevoEstado(ids);
     ids.forEach(id => L.entender(st, id));
     expect(L.puedeFirmar(st, ids)).toBe(false);
+  });
+  it('al cambiar las cifras, lo confirmado con las cifras viejas vuelve a pendiente', () => {
+    const st = L.nuevoEstado(ids), firmas = {};
+    ids.forEach(id => { L.entender(st, id); L.confirmar(st, id); });
+    firmas.cuota = 'Confirmas que pagarás 191,57 € al mes.';
+    firmas.total = 'Confirmas una TAE del 7,23 %.';
+    const cambiados = L.revalidar(st, firmas, {
+      cuota: 'Confirmas que pagarás 478,92 € al mes.',   // otra cantidad: hay que volver a confirmar
+      total: 'Confirmas una TAE del 7,23 %.'             // no cambia: sigue confirmado
+    });
+    expect(cambiados).toEqual(['cuota']);
+    expect(st.cuota).toBe('pendiente');
+    expect(st.total).toBe('confirmado');
+    expect(L.puedeFirmar(st, ids)).toBe(false);
+  });
+  it('sin cambios en las cifras no se pierde ninguna confirmación', () => {
+    const st = L.nuevoEstado(ids), firmas = { cuota: 'A', total: 'B' };
+    ids.forEach(id => { L.entender(st, id); L.confirmar(st, id); });
+    expect(L.revalidar(st, firmas, { cuota: 'A', total: 'B' })).toEqual([]);
+    expect(L.puedeFirmar(st, ids)).toBe(true);
   });
   it('volver atrás deja el término pendiente', () => {
     const st = L.nuevoEstado(ids);

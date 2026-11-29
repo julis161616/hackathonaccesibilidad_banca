@@ -41,14 +41,14 @@ Si se cambian los colores de `web/css/theme.css`, hay que volver a calcular esto
 
 ## Decisiones de diseño
 
-- **No se pregunta por ninguna discapacidad.** La persona elige cómo prefiere ver la app (letra grande, contraste alto o estándar) y ve el resultado al instante, antes de empezar.
+- **No se pregunta por ninguna discapacidad.** La persona elige cómo prefiere ver la app (letra grande o estándar; el contraste alto tiene su propio botón en la cabecera) y ve el resultado al instante, antes de empezar.
 - **Una decisión por pantalla**, con "Paso X de Y" dentro del título para los lectores de pantalla, y el foco se coloca en el título al cambiar de pantalla.
-- **El botón "Escuchar" está en todas las opciones y en todas las pantallas.** La voz solo suena cuando la persona lo pide, se para en cuanto toca algo, y "Repítelo" y "Explícamelo de otra forma" solo hablan si ya ha pulsado "Escuchar".
+- **El botón "Escuchar" está en todas las opciones y en todas las pantallas.** La voz solo suena cuando la persona lo pide, se para en cuanto toca algo, y "Léemelo otra vez" y "Explícamelo de otra forma" solo hablan si ya ha pulsado "Escuchar".
 - **Precheck de doble confirmación** en cada término legal: primero "¿Lo has entendido?" y después una frase con la cifra exacta. No se firma si falta alguno.
-- **La cuota se queda visible** mientras se elige el importe y el plazo, y el resumen explica cuántos de cada 100 € devueltos son intereses, con una barra que usa trama y no solo color.
+- **La cuota se queda visible** mientras se elige el importe y el plazo, y el resumen separa lo que se devuelve en el dinero prestado y los intereses, en euros, con una barra que usa trama y no solo color.
 - **El importe se puede escribir o ajustar con botones**, de 1.000 a 20.000 €. Si lo escrito se sale del rango, se ajusta y se le dice a la persona.
 - **Letra grande** que respeta el tamaño de letra del navegador (usa `rem`).
-- **Contraste alto** si el sistema lo pide (`prefers-contrast: more`) o si la persona elige esa opción. No se activa solo por usar el tema oscuro.
+- **Contraste alto** si el sistema lo pide (`prefers-contrast: more`), o, en cualquier pantalla, con el botón "Contraste alto" de la cabecera (junto a "Aa" y "Voz"; dice si está pulsado). No se activa solo por usar el tema oscuro.
 - **Salto al móvil** con código NaviLens (en la demo, QR), opción de enviar el enlace y opción de terminar en el ordenador.
 - **Firma** con un botón y un código de un solo uso, sin dibujar nada ni límite de tiempo visible.
 - **Sin datos de salud:** el registro de confirmaciones que recibiría el banco recoge solo el proceso, nunca preferencias de accesibilidad.

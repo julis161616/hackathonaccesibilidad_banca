@@ -74,7 +74,9 @@ async def main(axe_path):
                             teclado[nombre] = await pasar_teclado(pg)
 
                     await auditar('1 Preferencias', True)
-                    await pg.click(f"[data-act=pref][data-v={pid}]")
+                    await pg.click(f"[data-act=pref][data-v={'estandar' if pid == 'estandar' else 'grande'}]")
+                    if pid == 'contraste':   # el contraste va en su botón de la cabecera
+                        await pg.click('#hcBtn')
                     await auditar('1 Preferencias (opción elegida)')
                     await pg.click('#next')
                     await auditar('2 Importe y plazo', True)
@@ -87,6 +89,9 @@ async def main(axe_path):
                     await pg.click('[data-act=yes]')
                     await auditar('3 Término: confirmación con la cifra', True)
                     await pg.click('[data-act=ok]')
+                    await pg.click('[data-act=detalle]')
+                    await auditar('3 Término a término (7 pasos)')
+                    await pg.click('[data-act=detalle]')
                     for _ in range(10):
                         if 'Término' not in await pg.inner_text('#title'):
                             break
@@ -99,12 +104,23 @@ async def main(axe_path):
                     await auditar('6 Firma', True)
                     await pg.click('#next')
                     await auditar('7 Final', True)
+                    if pid == 'estandar' and esquema == 'light':   # los documentos no cambian con el perfil
+                        for sel, nombre in (('#docC', '8 Documento: contrato completo'), ('#docR', '8 Documento: resumen claro'), ('#docI', '8 Documento: ficha INE')):
+                            html = await pg.evaluate(f"fetch(document.querySelector('{sel}').href).then(r => r.text())")
+                            dp = await ctx.new_page(); await dp.set_content(html); await dp.add_script_tag(path=str(axe_path))
+                            r = await dp.evaluate(RUN); ver = r['ver']
+                            res.append((nombre, pid, w, esquema, r['v'], r['inc']))
+                            await dp.close()
+                    await pg.click('[data-act=desistir]')
+                    await auditar('7 Desistir: confirmación', True)
+                    await pg.click('#next')
+                    await auditar('7 Desistir: justificante', True)
                     await ctx.close()
 
         # Revisión: solo sale si se llega desde el móvil con términos sin confirmar
         d = await (await b.new_context(viewport={'width': 1100, 'height': 800})).new_page()
         await d.goto(BASE); await d.click('[data-act=pref][data-v=estandar]'); await d.click('#next'); await d.click('#next')
-        for _ in range(3):
+        for _ in range(2):   # 2 de 3 grupos: queda uno pendiente
             await d.click('[data-act=yes]'); await d.click('[data-act=ok]')
         enc = await d.evaluate('PA.encodeEstado()')
         ctx = await b.new_context(viewport={'width': 390, 'height': 850}, is_mobile=True, has_touch=True)
@@ -112,6 +128,14 @@ async def main(axe_path):
         await pg.goto(BASE + '#revision=' + enc); await pg.reload(); await pg.add_script_tag(path=str(axe_path))
         r = await pg.evaluate(RUN)
         res.append(('Revisión (llegando desde el móvil con términos pendientes)', 'estandar', 390, 'light', r['v'], r['inc']))
+        # Página de accesibilidad: normal y con contraste alto del sistema, en ordenador y en móvil
+        for w in (1100, 390):
+            for contraste in ('no-preference', 'more'):
+                c2 = await b.new_context(viewport={'width': w, 'height': 850}, contrast=contraste)
+                ap = await c2.new_page(); await ap.goto(BASE.rsplit('/', 1)[0] + '/accesibilidad.html')
+                await ap.add_script_tag(path=str(axe_path)); r = await ap.evaluate(RUN)
+                res.append(('9 Página de accesibilidad', 'contraste' if contraste == 'more' else 'estandar', w, 'light', r['v'], r['inc']))
+                await c2.close()
         await b.close()
 
     # ---------- informe ----------
@@ -126,7 +150,7 @@ async def main(axe_path):
     L.append(f'- Fecha: {hoy}')
     L.append(f'- Herramienta: axe-core {ver}, reglas {", ".join(TAGS)} (WCAG 2.0 a 2.2, nivel A y AA)')
     L.append('- Navegador: Chromium (Playwright)')
-    L.append('- Combinaciones: 3 opciones (estándar, letra grande, contraste alto) × ordenador (1100 px) y móvil (390 px) × tema claro y oscuro del sistema')
+    L.append('- Combinaciones: 3 combinaciones (estándar, letra grande, letra grande con el botón «Contraste alto») × ordenador (1100 px) y móvil (390 px) × tema claro y oscuro del sistema')
     L.append(f'- **Auditorías: {len(res)} · violaciones: {total_viol}**\n')
     L.append('## Resultado por pantalla\n')
     L.append('| Pantalla | Auditorías | Violaciones |')
