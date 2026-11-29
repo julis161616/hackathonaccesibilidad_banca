@@ -13,8 +13,9 @@
  *
  * Ajustes que existen ahora:
  *   large  true = letra grande (28 px, respeta el tamaño del navegador)
- *   (El botón "Repetir" está SIEMPRE, en todos los perfiles: no es un ajuste.)
- *   hc     true = contraste alto (amarillo sobre negro). También se activa solo con prefers-contrast: more
+ *   (El botón "Escuchar" está SIEMPRE, en todos los perfiles: no es un ajuste.)
+ *   (El contraste alto NO es un perfil: tiene su botón «Contraste alto» en la cabecera, siempre a mano.
+ *    También se activa solo con prefers-contrast: more.)
  *
  * Ideas para hablar con el equipo (no están activadas):
  *   { id:'texto',  nombre:'Todo por escrito', large:false, avisosVisuales:true }
@@ -26,17 +27,15 @@
 
   PA.PERFILES = {
     grande:   {id:'grande',   nombre:'Letra grande',   desc:'Letra más grande', large:true},
-    contraste:{id:'contraste', nombre:'Contraste alto', desc:'Letras amarillas sobre fondo negro y letra grande', large:true, hc:true},
     estandar: {id:'estandar', nombre:'Modo estándar',  desc:'Tamaño de letra habitual', large:false}
   };
-  PA.PERFILES_ORDEN = ['grande','contraste','estandar'];
+  PA.PERFILES_ORDEN = ['grande','estandar'];
 
   PA.perfil = function(){ return PA.PERFILES[PA.S.perfil]; };
 
   PA.setPerfil = function(id){
     var p = PA.PERFILES[id]; if(!p) return;
     PA.S.perfil = id;
-    PA.S.large  = !!p.large;
-    PA.S.hc     = !!p.hc;
+    PA.S.large  = !!p.large;   // el contraste no es un perfil: va en su botón de la cabecera
   };
 })();

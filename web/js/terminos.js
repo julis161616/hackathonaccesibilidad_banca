@@ -4,13 +4,16 @@
  *   alt  explicación alternativa escrita a mano, con ejemplo en euros (no generada)
  *   ac   frase de acuerdo con la cifra exacta
  *   dicho  lo que dice la voz al pulsar Confirmo ("Confirmado: " + dicho), con "euros" y "por ciento" en letra
- * Modo rápido (S.demo): agrupa en 2 confirmaciones.
+ * Por defecto se agrupan en 3 confirmaciones (lo que pagas, si te retrasas, tus derechos):
+ * 7 términos con doble confirmación eran 14 pulsaciones y cansaban. Con S.detalle (la persona
+ * pulsa «Prefiero verlo término a término») salen los 7 por separado.
+ * El contrato completo (documentos.js) tiene siempre las 7 cláusulas: solo cambia cómo se confirman.
  */
 (function(){
   'use strict';
   var PA = window.PA, eur = PA.eur, pct = PA.pct;
 
-  PA.terms = function(){
+  PA.terms = function(modo){
     var S=PA.S, k=PA.calc(), P=S.prod;
     var anios=(k.n%12===0) ? (' (' + (k.n/12) + (k.n/12===1?' año':' años') + ')') : '';
     var T = {
@@ -50,21 +53,30 @@
         ac:'Confirmas que puedes devolver el préstamo antes de tiempo.',
         dicho:'puedes devolver el préstamo antes de tiempo.'}
     };
-    if(S.demo){
-      return [
-        {id:'g1', nombre:'Cuota y plazo',
-         cl:T.cuota.cl+' '+T.ncuotas.cl,
-         alt:'Cada mes el banco te cobrará '+eur(k.c)+' euros, durante '+k.n+' meses'+anios+'.',
-         ac:'Confirmas que pagarás '+eur(k.c)+' € al mes durante '+k.n+' meses.',
-         dicho:'pagarás '+eur(k.c)+' euros al mes durante '+k.n+' meses.'},
-        T.total
-      ];
-    }
-    return [T.cuota,T.ncuotas,T.total,T.tae,T.demora,T.desist,T.reemb];
+    var detalle=(modo===undefined) ? S.detalle : modo;
+    if(detalle) return [T.cuota,T.ncuotas,T.total,T.tae,T.demora,T.desist,T.reemb];
+    return [
+      {id:'pagas', nombre:'Lo que pagas',
+       cl:T.cuota.cl+' '+T.ncuotas.cl+' '+T.total.cl+' '+T.tae.cl,
+       alt:'Cada mes el banco te cobrará '+eur(k.c)+' euros, durante '+k.n+' meses'+anios+'. Siempre la misma cantidad. '
+         +'Al final habrás devuelto '+eur(k.tot)+' €: los '+eur(S.imp)+' € que te prestan y '+eur(k.int)+' € de intereses. '
+         +'La TAE, del '+pct(k.tae)+' %, sirve para comparar con otros préstamos.',
+       ac:'Confirmas que pagarás '+eur(k.c)+' € al mes durante '+k.n+' meses, '+eur(k.tot)+' € en total.',
+       dicho:'pagarás '+eur(k.c)+' euros al mes durante '+k.n+' meses, '+eur(k.tot)+' euros en total.'},
+      {id:'demora', nombre:'Si te retrasas', cl:T.demora.cl, alt:T.demora.alt, ac:T.demora.ac, dicho:T.demora.dicho},
+      {id:'derechos', nombre:'Tus derechos',
+       cl:T.desist.cl+' '+T.reemb.cl,
+       alt:'Después de firmar tienes 14 días para arrepentirte, sin dar explicaciones. '
+         +'Y si un día tienes dinero de sobra, puedes devolver todo o una parte antes de tiempo, sin comisión, y pagarás menos intereses.',
+       ac:'Confirmas que puedes echarte atrás durante 14 días y devolver el préstamo antes de tiempo, sin comisión.',
+       dicho:'puedes echarte atrás durante 14 días y devolver el préstamo antes de tiempo, sin comisión.'}
+    ];
   };
 
+  /* Nombre de un término en cualquiera de los dos modos (el registro puede tener de los dos). */
   PA.termName = function(id){
-    var L=PA.terms();
+    if(id==='desistimiento') return 'Desistimiento';
+    var L=PA.terms(false).concat(PA.terms(true));
     for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i].nombre;
     return id;
   };

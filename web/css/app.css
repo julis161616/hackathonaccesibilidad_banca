@@ -4,186 +4,244 @@
      - ORDENADOR (ventana ancha, ≥ 64em): cabecera a todo lo ancho, contenido a la izquierda
        y panel de acciones a la derecha.
    La composición depende del ancho (al ampliar al 200 % se pasa a la de móvil, como pide WCAG 1.4.10),
-   pero el RECORRIDO no: PA.desktop (core.js) usa el tipo de puntero, así que el zoom no quita ni añade pasos. */
+   pero el RECORRIDO no: PA.desktop (core.js) usa el tipo de puntero, así que el zoom no quita ni añade pasos.
+
+   Medidas: todo sale de una rejilla de 4 px (--s1 … --s12) y de pocas tallas de letra (--t-*).
+   Van en rem para que crezcan con el perfil "Letra grande" y con el tamaño de letra del navegador.
+   Base: 1rem = 18 px en modo estándar, así que 4 px = 1rem / 4,5. */
   :root{
+    --s1:calc(1rem / 4.5); --s2:calc(var(--s1) * 2); --s3:calc(var(--s1) * 3); --s4:calc(var(--s1) * 4);
+    --s5:calc(var(--s1) * 5); --s6:calc(var(--s1) * 6); --s8:calc(var(--s1) * 8); --s10:calc(var(--s1) * 10);
+    --s12:calc(var(--s1) * 12); --s14:calc(var(--s1) * 14);
+    --t-sm:.7778rem;  /* 14 px */  --t-md:.8889rem;  /* 16 px */  --t-lg:1.1111rem;  /* 20 px */
+    --t-xl:1.5556rem; /* 28 px */  --t-2xl:1.7778rem; /* 32 px */ --t-fig:2.4444rem; /* 44 px */
+    --r-in:calc(var(--radius) * .75);   /* 12 px: bloques y controles dentro de una tarjeta */
+    --ease:cubic-bezier(.22,1,.36,1);
+
     --page:var(--page-bg); --panel:var(--panel-bg);
     --fg:var(--text); --muted:var(--text-muted); --card:var(--card-bg);
-    --btn:var(--brand); --btnfg:var(--brand-contrast); --soft:var(--brand-soft); --accent:var(--brand);
+    --btn:var(--brand); --btnhover:var(--brand-hover); --btnfg:var(--brand-contrast); --soft:var(--brand-soft); --accent:var(--brand-ink);
     --head:var(--header-bg); --headfg:var(--header-fg); --headfocus:var(--header-focus);
-    --ok:#0a5c2e; --demobg:#fff0a3; --demofg:#000;
+    --hover:#f2f2f2; --demobg:#f0f0f0; --demofg:#424242;
   }
-  /* Contraste alto automático (sistema en modo oscuro o contraste alto). No depende del tema de marca. */
+  /* Contraste alto (perfil o preferencia del sistema). No depende del tema de marca. */
   body.hc{
-    --page:#000000; --panel:#000000; --fg:#ffe600; --muted:#ffffff; --card:#111111; --line:#ffe600;
-    --btn:#ffe600; --btnfg:#000000; --soft:#262600; --ok:#7dff9b; --focus:#00e5ff;
+    --page:#000000; --panel:#000000; --fg:#ffe600; --muted:#ffffff; --card:#111111; --line:#ffe600; --hairline:#ffe600;
+    --btn:#ffe600; --btnhover:#ffffff; --btnfg:#000000; --soft:#262600; --focus:#00e5ff; --hover:#262600;
     --demobg:#ffffff; --demofg:#000;
+    --accent:var(--fg); --head:var(--panel); --headfg:var(--fg); --headfocus:var(--focus); --shadow:none;
   }
-  /* Piezas nuevas del diseño, adaptadas al contraste alto (sin cambiar sus colores). */
-  body.hc{--accent:var(--fg); --head:var(--panel); --headfg:var(--fg); --headfocus:var(--focus); --shadow:none}
 
   html{font-size:112.5%;-webkit-text-size-adjust:100%}      /* modo estándar: 18 px */
   html.large{font-size:175%}                                   /* letra grande: 28 px (respeta el tamaño del navegador) */
   *{box-sizing:border-box}
-  body{margin:0;background:var(--page);color:var(--fg);overflow-wrap:anywhere;font-family:var(--font);line-height:1.45}
+  body{margin:0;background:var(--page);color:var(--fg);overflow-wrap:anywhere;font-family:var(--font);font-weight:400;line-height:1.5;
+    font-variant-numeric:tabular-nums}
   .app{max-width:36rem;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-  .demo{margin:0;padding:.35rem 1rem;background:var(--demobg);color:var(--demofg);font-weight:700;font-size:.8rem;text-align:center}
+  .demo{margin:0;padding:var(--s2) var(--s4);background:var(--demobg);color:var(--demofg);font-size:var(--t-sm);text-align:center}
+  .demo a{color:inherit;text-decoration:underline;text-underline-offset:.2em;display:inline-block;padding:var(--s1) 0}
 
   /* ---------- cabecera ---------- */
-  .brandbar{display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;background:var(--head);color:var(--headfg);border-bottom:1px solid #d3dcea;box-shadow:0 2px 10px rgba(11,47,92,.06)}
-  body.hc .brandbar{border-bottom:3px solid var(--line)}
-  .logo-mark{flex:none;width:2.4rem;height:2.4rem;color:var(--headfg)}
-  .logo-name{font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
-  .logo-sub{display:block;font-weight:500;font-size:.8rem;opacity:1}
-  .tools{margin-left:auto;display:flex;align-items:center;gap:.5rem;flex:none}
-  .pbtn{flex:none;min-height:2.6rem;min-width:3rem;padding:.15rem .7rem;border:2px solid var(--headfg);border-radius:999px;background:transparent;
-    color:var(--headfg);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .brandbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s3) var(--s4);background:var(--head);color:var(--headfg);
+    border-bottom:1px solid var(--hairline)}
+  body.hc .brandbar{border-bottom-width:3px}
+  .logo-mark{flex:none;width:var(--s10);height:var(--s10);color:var(--headfg)}
+  .logo-mark svg{display:block;width:100%;height:100%}
+  .logo-name{font-weight:600;font-size:1rem;line-height:1.15}
+  .logo-sub{display:block;font-weight:400;font-size:var(--t-sm);color:var(--muted)}
+  .tools{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--s2);flex:0 1 auto}   /* si no caben junto al logo, bajan a otra línea */
+  .pbtn{flex:none;min-height:var(--s10);min-width:var(--s12);padding:0 var(--s4);border:1px solid var(--line);border-radius:999px;
+    background:var(--head);color:var(--headfg);font:inherit;font-weight:500;font-size:var(--t-md);cursor:pointer}
+  body.hc .pbtn{border:2px solid var(--headfg)}
   .pbtn[aria-checked="false"]{border-style:dashed}
-  .pbtn[aria-pressed="true"]{background:var(--headfg);color:var(--head)}
+  .pbtn[aria-pressed="true"]{background:var(--headfg);border-color:var(--headfg);color:var(--head)}
   .brandbar .pbtn:focus-visible{outline-color:var(--headfocus)}
 
-  .stepline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;margin:.8rem 1rem 0}
-  .step{margin:0;font-weight:700;font-size:.9rem;color:var(--muted)}
+  .stepline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);margin:var(--s4) var(--s4) 0}
+  .step{margin:0;font-weight:500;font-size:var(--t-md);color:var(--muted)}
 
   /* ---------- contenido ---------- */
-  main{flex:1;margin:.5rem 1rem 1rem;padding:1.1rem 1rem;background:var(--panel);border-radius:calc(var(--radius) * 1.25);box-shadow:var(--shadow)}
-  body.hc main{border:3px solid var(--line)}
-  h1{font-size:1.4rem;line-height:1.2;margin:.1rem 0 .8rem;letter-spacing:-.01em;font-weight:800}
+  main{flex:1;margin:var(--s3) var(--s4) var(--s4);padding:var(--s6) var(--s5);background:var(--panel);
+    border:1px solid var(--hairline);border-radius:var(--radius);box-shadow:var(--shadow)}
+  body.hc main{border-width:3px}
+  h1{font-size:var(--t-xl);line-height:1.2;margin:0 0 var(--s4);letter-spacing:-.01em;font-weight:600}
   h1:focus,.ask:focus{outline:none}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .lead{margin:0 0 1rem;color:var(--muted)}
-  .sub{margin:-.4rem 0 .8rem;font-weight:700;color:var(--muted)}
+  .lead{margin:0 0 var(--s5);color:var(--muted)}
+  .sub{margin:calc(var(--s2) * -1) 0 var(--s4);font-weight:500;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
   button{font:inherit}
-  /* Foco: anillo grueso y oscuro (14:1 sobre el fondo); en contraste alto, cian. */
-  button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:4px solid var(--focus);outline-offset:3px}
+  /* Foco: anillo azul oscuro (10:1 sobre blanco); en contraste alto, cian. */
+  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 
-  .choice{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;padding:.85rem 1rem;margin:0 0 .6rem;min-height:3.2rem;
-    border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg);cursor:pointer}
-  .choice .t{display:block;font-weight:800;font-size:1.15rem}
-  .choice .d{display:block;font-size:1rem;color:var(--muted)}
-  .choice.sel{border:4px solid var(--accent);padding:calc(.85rem - 2px) calc(1rem - 2px);background:var(--soft)}
-  .choice input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;flex:none;accent-color:var(--btn)}
-  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin:0 0 .8rem}
-  .chips .choice{margin:0;align-items:center}
+  .choice{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;padding:var(--s4) var(--s5);margin:0 0 var(--s3);
+    min-height:var(--s14);border:1px solid var(--line);border-radius:var(--r-in);background:var(--panel);color:var(--fg);cursor:pointer;
+    transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+  .choice .t{display:block;font-weight:500;font-size:var(--t-lg);line-height:1.3}
+  .choice .d{display:block;font-size:var(--t-md);color:var(--muted);margin-top:var(--s1)}
+  .choice .ok{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-md);font-weight:500;color:var(--accent)}
+  .choice .ok svg{width:1.1em;height:1.1em;flex:none}
+  .choice.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+  body.hc .choice{border-width:2px}
+  body.hc .choice.sel{box-shadow:inset 0 0 0 3px var(--accent)}
+  .choice input{width:var(--s6);height:var(--s6);margin:0;flex:none;accent-color:var(--btn)}
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:var(--s2);margin:0 0 var(--s4)}
+  .chips .choice{margin:0;align-items:center;padding:var(--s3) var(--s4)}
+  .chips .choice .t{font-size:1rem}
   fieldset{border:0;margin:0;padding:0;min-width:0}
-  legend,.lab{font-weight:700;font-size:1.1rem;margin:0 0 .6rem;padding:0;display:block}
-  .grp{margin:0 0 1.1rem}
-  .stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
-  .amountrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
-  .amount{flex:1 1 8rem;min-width:0;min-height:3.4rem;padding:.3rem .6rem;font:inherit;font-size:1.8rem;font-weight:800;text-align:center;
-    border:2px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg)}
-  .unit{font-size:1.4rem;font-weight:800}
-  .stepper output{grid-column:1 / -1;order:-1;text-align:center;font-weight:800;font-size:1.9rem;line-height:1.1;color:var(--accent)}
-  .sq{width:100%;min-height:3.2rem;border:2px solid var(--accent);border-radius:999px;background:var(--panel);color:var(--accent);
-    font-size:2rem;font-weight:800;cursor:pointer;line-height:1}
+  legend,.lab{font-weight:500;font-size:var(--t-lg);line-height:1.3;margin:0 0 var(--s3);padding:0;display:block}
+  .grp{margin:0 0 var(--s6)}
+  .stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+  .amountrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+  .amount{flex:1 1 8rem;min-width:0;min-height:var(--s14);padding:0 var(--s3);font:inherit;font-size:var(--t-2xl);font-weight:600;text-align:center;
+    border:1px solid var(--line);border-radius:var(--r-in);background:var(--panel);color:var(--fg)}
+  body.hc .amount{border-width:2px}
+  .unit{font-size:var(--t-lg);font-weight:500;color:var(--muted)}
+  .sq{width:100%;min-height:var(--s12);border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);
+    font-size:var(--t-2xl);font-weight:400;cursor:pointer;line-height:1;transition:background-color .15s var(--ease)}
+  body.hc .sq{border:2px solid var(--fg)}
   .sq:disabled{opacity:.4;cursor:default}
 
-  .fact{border:1px solid var(--line);border-left:8px solid var(--accent);border-radius:var(--radius);padding:.8rem 1rem;margin:0 0 .7rem;background:var(--card)}
-  body.hc .fact{border-width:3px 3px 3px 12px}
-  .fact .k{display:block;font-size:1rem;color:var(--muted);font-weight:700}
-  .fact .v{display:block;font-size:1.6rem;font-weight:800;line-height:1.2}
-  .fact .s{display:block;font-size:1.05rem}
-  .fact.alt{border-left-style:dashed}
-  details{border:2px solid var(--line);border-radius:var(--radius);margin:0 0 .7rem;background:var(--card)}
-  summary{padding:.65rem .9rem;font-weight:800;cursor:pointer;min-height:2.9rem;color:var(--accent)}
-  details .in{padding:0 1rem 1rem;color:var(--fg)}
-  .note{font-size:.95rem;color:var(--muted);margin:.8rem 0 0}
-  .qr{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:.6rem;text-align:center;color:#000}
+  /* Bloques de datos: blanco roto con borde fino, como las tarjetas del banco */
+  .fact{border:1px solid var(--hairline);border-radius:var(--r-in);padding:var(--s4) var(--s5);margin:0 0 var(--s3);background:var(--card)}
+  body.hc .fact{border-width:3px}
+  .fact .k{display:block;font-size:var(--t-md);color:var(--muted);font-weight:500;margin:0 0 var(--s1)}
+  .fact .v{display:block;font-size:var(--t-2xl);font-weight:600;line-height:1.2}
+  .fact .s{display:block;font-size:1rem}
+  /* "Explicado de otra forma": se distingue por el fondo azul suave y su etiqueta, no solo por el color */
+  .fact.alt{background:var(--soft);border-color:transparent}
+  .fact.alt .k{color:var(--accent)}
+  body.hc .fact.alt{border:3px dashed var(--line)}
+  details{border:1px solid var(--hairline);border-radius:var(--r-in);margin:var(--s4) 0 0;background:var(--panel)}
+  body.hc details{border-width:2px}
+  summary{display:flex;align-items:center;padding:var(--s3) var(--s4);font-weight:500;cursor:pointer;min-height:var(--s12);color:var(--accent)}
+  details .in{padding:0 var(--s4) var(--s4);color:var(--fg)}
+  .note{font-size:var(--t-md);color:var(--muted);margin:var(--s4) 0 0}
+  .qr{background:#fff;border:1px solid var(--hairline);border-radius:var(--r-in);padding:var(--s3);text-align:center;color:#000}
   .qr svg{display:block;width:100%;max-width:12rem;height:auto;margin:0 auto}
-  .navi{border:3px dashed var(--line);border-radius:var(--radius);padding:1rem;margin:0 0 .9rem;text-align:center;font-weight:800;font-size:1.15rem}
-  input.code{width:100%;min-height:3rem;padding:.5rem .8rem;font:inherit;font-size:1.4rem;font-weight:800;letter-spacing:.15em;
-    border:2px solid var(--line);border-radius:.8rem;background:var(--panel);color:var(--fg)}
-  .st{font-weight:800}
-  .list{list-style:none;margin:0 0 .8rem;padding:0}
-  .list li{border:2px solid var(--line);border-radius:var(--radius);padding:.6rem .9rem;margin:0 0 .5rem;background:var(--card)}
-  .list .nm{font-weight:800;display:block}
-  .steps{margin:0 0 1rem;padding-left:1.4rem;font-size:1.05rem}
-  .steps li{margin:0 0 .4rem;padding-left:.2rem}
-  .fb{min-height:1.4rem;margin:.4rem 0 .6rem;font-weight:700}
-  .log{font-size:.9rem;margin:0;padding-left:1.1rem}
+  input.code{width:100%;min-height:var(--s14);padding:0 var(--s4);font:inherit;font-size:var(--t-xl);font-weight:600;letter-spacing:.12em;
+    border:1px solid var(--line);border-radius:var(--r-in);background:var(--panel);color:var(--fg)}
+  body.hc input.code{border-width:2px}
+  .list{list-style:none;margin:0 0 var(--s4);padding:0;border-top:1px solid var(--hairline)}
+  .list li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s3);align-items:start;padding:var(--s3) 0;
+    border-bottom:1px solid var(--hairline)}
+  .list li .mark{margin-top:.1em}
+  .list .nm{font-weight:500;display:block}
+  .list .st{display:block;font-size:var(--t-md);color:var(--muted)}
+  .list li .secondary{grid-column:2;width:auto;justify-self:start;margin:var(--s2) 0 0}
+  .steps{margin:0 0 var(--s5);padding-left:var(--s6)}
+  .steps li{margin:0 0 var(--s2);padding-left:var(--s1)}
+  .fb{min-height:var(--s6);margin:var(--s2) 0 var(--s3);font-weight:500}
+  .log{font-size:var(--t-sm);margin:0;padding-left:var(--s5)}
+  .ask{margin-top:var(--s5)}
+
+  /* ---------- seña propia: el estado de cada término ----------
+     Círculo vacío = pendiente · aro azul = el que estás leyendo · círculo azul con ✓ = confirmado.
+     Sale solo donde se habla de términos: el contrato y la revisión. */
+  .marks{display:inline-flex;align-items:center;gap:var(--s1)}
+  .mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--s6);height:var(--s6);border-radius:50%;
+    border:2px solid var(--line);background:var(--panel);color:var(--btnfg)}
+  .marks .mark{width:var(--s4);height:var(--s4);border-width:1.5px}
+  .mark svg{width:70%;height:70%;display:block}
+  .mark.cur{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 32%,var(--panel) 34%)}
+  .mark.ok{background:var(--btn);border-color:var(--btn)}
 
   /* ---------- barra de acciones (móvil: fija abajo) ---------- */
-  .bar{position:sticky;bottom:0;z-index:5;background:var(--panel);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));
-    display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;box-shadow:0 -4px 16px rgba(0,30,80,.12);border-radius:1.25rem 1.25rem 0 0}
-  body.hc .bar{border-top:3px solid var(--line);box-shadow:none;border-radius:0}
-  .bar .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.5rem}
-  .primary,.secondary{min-height:3.4rem;width:100%;border-radius:999px;font-weight:800;font-size:1.05rem;cursor:pointer;
-    border:2px solid var(--accent);padding:.35rem 1rem;overflow-wrap:break-word}
-  .primary{background:var(--btn);color:var(--btnfg);border-color:var(--btn);margin:0 0 .6rem}
-  body.hc .primary{border-color:#fff}
-  .secondary{background:var(--panel);color:var(--accent);font-size:1rem}
-  .secondary.inmain{margin:0 0 .6rem;min-height:3rem}
+  .bar{position:sticky;bottom:0;z-index:5;background:var(--panel);padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2);border-top:1px solid var(--hairline);box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+  body.hc .bar{border-top-width:3px;box-shadow:none}
+  .bar .row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s2)}
+  .primary,.secondary{min-height:var(--s12);width:100%;border-radius:999px;font-size:1rem;cursor:pointer;
+    padding:var(--s2) var(--s5);overflow-wrap:break-word;
+    transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)}
+  .primary{background:var(--btn);color:var(--btnfg);border:1px solid var(--btn);font-weight:600;margin:0 0 var(--s3)}
+  body.hc .primary{border:2px solid #fff}
+  .secondary{background:var(--panel);color:var(--fg);border:1px solid var(--line);font-weight:500}
+  body.hc .secondary{border:2px solid var(--fg)}
+  .secondary.inmain{margin:0 0 var(--s3)}
+  /* Acción de menos peso dentro de una pantalla (cambiar de modo): texto subrayado, área táctil completa */
+  /* Los controles del contenido no quedan debajo de la barra fija al desplazarse hasta ellos (--barh lo pone fitBar) */
+  main :is(button,a,input,summary,label,[tabindex]){scroll-margin-bottom:var(--barh,0px)}
+  .textbtn{display:block;margin:var(--s4) auto 0;min-height:var(--s12);padding:0 var(--s3);background:none;border:0;border-radius:8px;
+    color:var(--accent);font:inherit;font-size:var(--t-md);font-weight:500;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+  body.hc .textbtn{color:var(--fg)}
+  a.secondary{display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 var(--s5);text-align:center}
+  .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--s3);margin:var(--s4) 0 0}
+  .primary:not(:disabled):active,.secondary:not(:disabled):active,.sq:not(:disabled):active{transform:scale(.98)}
   .primary:disabled,.secondary:disabled{opacity:.4;cursor:default}
   .bar .primary{margin:0}
-  .msg{margin:0;font-size:.95rem;font-weight:600}
+  .msg{margin:0;font-size:var(--t-md);font-weight:500}
   .msg:empty{display:none}
   [hidden]{display:none!important}
   @media (max-height:480px){.bar{position:static}}
 
   @media (hover:hover){
     .choice:hover{border-color:var(--accent)}
-    .primary:not(:disabled):hover{background:#08539e;border-color:#08539e}
-    body.hc .primary:not(:disabled):hover{background:#fff;border-color:#fff}
-    .secondary:not(:disabled):hover,.sq:not(:disabled):hover{background:var(--soft)}
+    .primary:not(:disabled):hover{background:var(--btnhover);border-color:var(--btnhover)}
+    .secondary:not(:disabled):hover,.sq:not(:disabled):hover,.pbtn:hover{background:var(--hover)}
+    .pbtn[aria-pressed="true"]:hover{background:var(--headfg)}
   }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+  html.notr *{transition:none!important}
 
-
-  /* ---------- piezas del equipo, con el estilo nuevo ---------- */
-  /* Barra de progreso (en ordenador queda en el panel de la derecha). */
-  .prog{display:flex;gap:.3rem;flex:1 0 100%;margin:.15rem 0 0}
-  .prog i{flex:1;height:.45rem;border-radius:999px;background:#b3c2da}
+  /* Barra de progreso de los pasos (en ordenador queda en el panel de la derecha). */
+  .prog{display:flex;gap:var(--s1);flex:1 0 100%}
+  .prog i{flex:1;height:var(--s1);border-radius:2px;background:#d6d6d6}
   .prog i.on{background:var(--btn)}
   body.hc .prog i{background:#555}
   body.hc .prog i.on{background:var(--btn)}
-  /* Cuota siempre visible mientras se elige importe y plazo: en el azul de marca (7,2:1 con el texto blanco). */
-  .cuotabar{position:sticky;top:0;z-index:3;margin:0 0 .9rem;padding:.6rem 1rem;background:var(--btn);color:var(--btnfg);
-    border-radius:var(--radius);box-shadow:0 4px 14px rgba(10,104,196,.28);line-height:1.2}
-  body.hc .cuotabar{border:3px solid #fff;box-shadow:none}
-  .cuotabar .cq1{display:block;font-size:.95rem;font-weight:700}
-  .cuotabar .cq2{display:block;font-size:1.25rem;font-weight:800}
-  /* "De cada 100 € que devuelves": barra con trama, no solo color */
-  .reparto{display:flex;height:1.6rem;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin:.6rem 0 .4rem;background:var(--panel)}
-  .rc{display:block;height:100%;background:var(--btn)}
-  .ri{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--fg) 0 .25rem,var(--panel) .25rem .5rem)}
-  .leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.95rem;font-weight:700}
-  .sw{display:inline-block;width:1rem;height:1rem;border:2px solid var(--line);border-radius:.25rem;vertical-align:-.1em}
+
+  /* ---------- momento 1: la cuota, siempre visible mientras se elige importe y plazo ---------- */
+  .cuotabar{position:sticky;top:0;z-index:3;margin:0 0 var(--s6);padding:var(--s4) var(--s5);background:var(--panel);
+    border:1px solid var(--hairline);border-radius:var(--r-in);box-shadow:0 8px 24px rgba(0,0,0,.06);line-height:1.2}
+  body.hc .cuotabar{border-width:3px;box-shadow:none}
+  .cuotabar .cq1{display:block;font-size:var(--t-md);color:var(--muted)}
+  .cuotabar .cq2{display:block;font-size:var(--t-lg);font-weight:500;margin-top:var(--s1)}
+  .cuotabar .num{font-size:var(--t-fig);font-weight:600;color:var(--accent);letter-spacing:-.02em}
+
+  /* ---------- momento 2: lo que devuelves = lo que te prestan + intereses (trama, no solo color) ---------- */
+  .reparto{display:flex;gap:2px;height:var(--s8);margin:var(--s4) 0 var(--s3)}
+  .rc,.ri{display:block;height:100%;border-radius:6px}
+  .rc{background:var(--btn)}
+  .ri{background:repeating-linear-gradient(45deg,var(--fg) 0 3px,var(--panel) 3px 7px);box-shadow:inset 0 0 0 1px var(--fg)}
+  body.hc .reparto{border:2px solid var(--line);border-radius:8px;padding:2px}
+  .leyenda{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:var(--t-md);font-weight:500}
+  .sw{display:inline-block;width:var(--s4);height:var(--s4);border-radius:4px;vertical-align:-.15em;margin-right:var(--s1)}
   .sc{background:var(--btn)}
-  .si{background:repeating-linear-gradient(45deg,var(--fg) 0 .2rem,var(--panel) .2rem .4rem)}
-  /* Logo (SVG propio, hereda el color de la cabecera) */
-  .logo-mark{background:none;border-radius:0;width:2.4rem;height:2.4rem}
-  .logo-mark svg{display:block;width:100%;height:100%}
-  @media (min-width:64em){ .logo-mark{width:2.8rem;height:2.8rem} .prog{margin-top:.4rem} }
+  .si{background:repeating-linear-gradient(45deg,var(--fg) 0 2px,var(--panel) 2px 5px);box-shadow:inset 0 0 0 1px var(--fg)}
 
   /* ---------- ORDENADOR: ventana ancha ----------
      En em de la página (16 px): 64em = 1024 px. Con zoom al 200 % en una pantalla
      de 1920 px quedan 960 px y se usa la composición de móvil (sin scroll horizontal). */
   @media (min-width:64em){
     .app{max-width:none;display:grid;align-content:start;
-      grid-template-columns:minmax(1.5rem,1fr) minmax(0,40rem) minmax(16rem,20rem) minmax(1.5rem,1fr);
-      grid-template-rows:auto auto auto 1fr;column-gap:1.5rem;
+      grid-template-columns:minmax(var(--s6),1fr) minmax(0,40rem) minmax(16rem,20rem) minmax(var(--s6),1fr);
+      grid-template-rows:auto auto auto 1fr;column-gap:var(--s6);
       grid-template-areas:"demo demo demo demo" "head head head head" ". main step ." ". main bar ."}
     .demo{grid-area:demo}
-    .brandbar{grid-area:head;padding:.9rem max(1.5rem, calc((100% - 61.5rem) / 2))}
-    .logo-name{font-size:1.2rem}
-    main{grid-area:main;margin:1.5rem 0 2rem;padding:2rem 2.2rem}
-    h1{font-size:1.75rem;margin-bottom:1rem}
-    .stepline{grid-area:step;margin:1.5rem 0 .6rem}
-    .step{font-size:1rem}
+    .brandbar{grid-area:head;padding:var(--s4) max(var(--s6), calc((100% - 61.5rem) / 2))}
+    .logo-mark{width:var(--s12);height:var(--s12)}
+    .logo-name{font-size:var(--t-lg)}
+    main{grid-area:main;align-self:start;margin:var(--s8) 0 var(--s12);padding:var(--s10)}
+    h1{font-size:var(--t-2xl);margin-bottom:var(--s5)}
+    .stepline{grid-area:step;margin:var(--s8) 0 var(--s3)}
     /* Panel de acciones a la derecha, sigue a la vista al desplazar. */
-    .bar{grid-area:bar;align-self:start;position:sticky;top:1rem;bottom:auto;padding:1.2rem;border-radius:calc(var(--radius) * 1.25);
-      box-shadow:var(--shadow);gap:.6rem}
-    body.hc .bar{border:3px solid var(--line);border-radius:var(--radius)}
+    .bar{grid-area:bar;align-self:start;position:sticky;top:var(--s4);bottom:auto;padding:var(--s5);border:1px solid var(--hairline);
+      border-radius:var(--radius);box-shadow:none;gap:var(--s3)}
+    body.hc .bar{border-width:3px}
     .bar .row{grid-template-columns:minmax(0,1fr)!important}
-    .primary,.secondary{min-height:3rem}
     /* Las opciones se ponen en dos columnas cuando caben. */
     .chips{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}
   }
-  /* Letra grande en ordenador: una sola columna ancha, para que el texto no quede estrecho. */
+  /* Letra grande en ordenador: el texto se lleva casi todo el ancho y los botones van en una
+     columna estrecha a la derecha, fijos al desplazar. Nunca se ponen encima del texto. */
   @media (min-width:64em){
-    html.large .app{max-width:60rem;margin:0 auto;display:flex}
-    html.large .brandbar{padding:.9rem 1.5rem}
-    html.large main{margin:1rem 1.5rem}
-    html.large .stepline{margin:1rem 1.5rem 0}
-    html.large .bar{position:sticky;top:auto;bottom:0;border-radius:1.25rem 1.25rem 0 0}
+    html.large .app{grid-template-columns:minmax(var(--s4),1fr) minmax(0,44rem) minmax(7.5rem,9rem) minmax(var(--s4),1fr);
+      column-gap:var(--s4);grid-template-areas:"demo demo demo demo" "head head head head" ". step step ." ". main bar ."}
+    html.large .brandbar{padding:var(--s3) max(var(--s4), calc((100% - 57rem) / 2))}
+    html.large main{margin:var(--s4) 0 var(--s8);padding:var(--s6)}
+    html.large .stepline{margin:var(--s4) 0 0}
+    html.large .bar{top:var(--s3);padding:var(--s3);margin-top:var(--s4);gap:var(--s2)}
+    html.large .bar .primary,html.large .bar .secondary{padding:var(--s2) var(--s3);line-height:1.2}
   }
   /* Pantalla muy estrecha con letra grande: se reduce lo fijo (cabecera y botones) para no partir palabras */
   @media (max-width:420px){
@@ -191,15 +249,13 @@
     html.large .logo-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* el nombre sigue para lectores; el logo ocupa su sitio */
     html.large .logo-sub{display:none}
     html.large .pbtn{min-width:2.2rem;min-height:2rem;font-size:.8rem;padding:.1rem .3rem}
-    html.large .tools{gap:.3rem}
+    html.large .tools{gap:.3rem;flex:1 1 0;min-width:0}   /* solo queda el logo: los botones se quedan a su lado y los que sobran bajan */
     html.large .bar .secondary{font-size:.75rem;padding:.2rem .2rem}
     html.large .bar .primary{font-size:.9rem}
     html.large .primary,html.large .secondary{min-height:2.6rem}
     html.large .bar{padding:.4rem .6rem;gap:.3rem}
     html.large .choice{padding:.5rem .6rem;gap:.5rem}
-    html.large .choice.sel{padding:calc(.5rem - 3px) calc(.6rem - 3px)}
     html.large .choice .t{font-size:1rem}
     html.large .choice .d{font-size:.8rem}
     html.large .choice input{width:1.1rem;height:1.1rem}
   }
-

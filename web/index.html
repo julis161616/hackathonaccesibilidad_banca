@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="app">
-  <p class="demo" role="note">Propuesta para Banco Sabadell · demo no oficial · datos inventados</p>
+  <p class="demo" role="note">Propuesta para Banco Sabadell · demo no oficial · datos inventados · <a href="accesibilidad.html">Accesibilidad</a></p>
   <!-- LOGO: símbolo propio y genérico (dos aros enlazados = acuerdo), no imita ninguna marca real. Cambiad estas líneas (o poned una imagen con alt) al aplicar la identidad del banco -->
   <header class="brandbar">
     <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="23" fill="currentColor"/><g fill="none" stroke="var(--head)" stroke-width="4.5"><circle cx="18" cy="24" r="9"/><circle cx="30" cy="24" r="9"/></g></svg></span>
@@ -18,6 +18,7 @@
     <div class="tools">
       <button id="autoBtn" type="button" class="pbtn" role="switch" aria-checked="true" aria-label="Voz automática: lee cada pantalla sola">Voz: sí</button>
       <button id="prefBtn" type="button" class="pbtn" aria-pressed="false" aria-label="Aa, letra grande" title="Letra grande">Aa</button>
+      <button id="hcBtn" type="button" class="pbtn" aria-pressed="false" title="Letras amarillas sobre fondo negro">Contraste alto</button>
     </div>
   </header>
   <div class="stepline">
@@ -32,7 +33,7 @@
     <button id="next" type="button" class="primary">Continuar</button>
     <div class="row">
       <button id="back" type="button" class="secondary">Atrás</button>
-      <button id="listen" type="button" class="secondary" aria-label="Repetir lo que se ve en voz alta">Repetir</button>
+      <button id="listen" type="button" class="secondary" aria-label="Escuchar en voz alta lo que se ve">Escuchar</button>
     </div>
   </footer>
 </div>
@@ -46,6 +47,7 @@
 <script src="js/core.js"></script>       <!-- datos, estado, cálculo del préstamo -->
 <script src="js/perfiles.js"></script>   <!-- perfiles de usuario (letra, voz, ...) -->
 <script src="js/terminos.js"></script>   <!-- términos legales del precheck -->
+<script src="js/documentos.js"></script> <!-- contrato completo y resumen claro (demo) -->
 <script src="js/pantallas.js"></script>  <!-- contenido de cada pantalla -->
 <script src="js/app.js"></script>        <!-- navegación, eventos, voz, arranque -->
 </body>

@@ -54,24 +54,24 @@ La frase que queremos poder decir al final:
 
 ### Flujo del prototipo
 
-1. **Preferencias**: tres opciones (letra grande, contraste alto, modo estándar). Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
+1. **Preferencias**: dos opciones (letra grande, modo estándar). El contraste alto no es una opción de aquí: tiene su botón «Contraste alto» en la cabecera, junto a «Aa» y «Voz», para activarlo o quitarlo en cualquier pantalla. Al tocar una, la pantalla cambia al instante para ver cómo queda, y la persona pulsa **Empezar** cuando quiere. No se pregunta por ninguna discapacidad.
 2. **Importe y plazo** (préstamo personal): la persona escribe la cantidad (de 1.000 a 20.000 €, de 100 en 100; si escribe otra, se ajusta y se le dice) o usa los botones +/− de 500 €. Plazos de 24 a 72 meses. **La cuota se queda fija en pantalla** mientras se elige, y se actualiza al momento. La voz se para en cuanto la persona cambia algo y nunca habla sola.
-3. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Repítelo / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Son 7 términos: cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado. Al confirmar el último se pasa directamente al resumen. Solo aparece una pantalla de **revisión** si falta algún término por confirmar (por ejemplo, al llegar desde el móvil con la solicitud a medias); no se puede firmar con ninguno pendiente.
-4. **Resumen en lenguaje claro**, con una barra de **"De cada 100 € que devuelves, 13 son intereses"** y el aviso de que el documento legal es el contrato original.
+3. **Contrato con precheck de doble confirmación**: por cada término obligatorio, primero "¿Lo has entendido?" (Sí / Léemelo otra vez / Explícamelo de otra forma) y después "Confirmas que pagarás 191,57 € al mes". Los 7 términos obligatorios (cuota, número de cuotas, coste total, TAE, interés de demora, desistimiento y reembolso anticipado) se confirman en **3 grupos**: lo que pagas, si te retrasas y tus derechos. Con 7 confirmaciones dobles eran 14 pulsaciones y cansaban. Quien prefiera ir despacio pulsa «Prefiero verlo término a término» y salen los 7 por separado; el contrato completo tiene siempre las 7 cláusulas. Al confirmar el último se pasa directamente al resumen. Solo aparece una pantalla de **revisión** si falta algún término por confirmar (por ejemplo, al llegar desde el móvil con la solicitud a medias); no se puede firmar con ninguno pendiente.
+4. **Resumen en lenguaje claro**, con una barra que separa lo que devuelves en **lo que te prestan (8.000 €) y los intereses (1.195,36 €)** la **ficha INE** (Información normalizada europea) para abrir antes de firmar y el aviso de que el documento legal es el contrato original.
 5. **Continuar en el móvil** (solo en ordenador): tres pasos escritos (abrir NaviLens, apuntar sin enfocar, NaviLens lo lee y abre la firma), un único código (en la demo, un QR normal; en la versión real, NaviLens), "Enviarme el enlace al móvil" para quien no pueda escanear, y el botón "Terminar en este ordenador".
-6. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el registro de confirmaciones.
+6. **Firma** con código de un solo uso y pantalla final "Lo has hecho tú", con el contrato completo, el resumen claro y la ficha INE para abrir, el registro de confirmaciones y el botón **"Desistir del préstamo"** (confirmación y justificante, como pide la Directiva 2023/2673).
 
 Para simplificar, el prototipo ya no tiene pantalla de catálogo de préstamos: empieza directamente con el préstamo personal. Los otros dos productos siguen en `js/core.js` por si se quiere volver a ofrecerlos.
 
-**Modo rápido** (solo con `#demo` al final de la URL; no aparece en la pantalla): agrupa el precheck en dos confirmaciones (cuota y plazo, coste total) para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
+**Modo demo** (solo con `#demo` al final de la URL; no aparece en la pantalla): muestra al final cuánto se ha tardado, para la demo (4 minutos de presentación y 1 minuto en el que el jurado prueba la demo escaneando el QR).
 
 ### Decisiones de accesibilidad
 
 - Letra grande por defecto, respetando el tamaño de letra del navegador.
-- Contraste alto si el sistema lo pide (`prefers-contrast: more`) o si la persona elige el perfil "Contraste alto".
+- Contraste alto si el sistema lo pide (`prefers-contrast: more`), o en cualquier momento con el botón "Contraste alto" de la cabecera, junto a "Aa" y "Voz". "Aa" y contraste se cambian por separado: uno no quita el otro.
 - "Paso X de Y" dentro del título de cada pantalla, para que lo lea el lector de pantalla.
 - Botones "Atrás" y "Escuchar" siempre en el mismo sitio.
-- El botón "Escuchar" está en todas las opciones y en todas las pantallas. La voz solo suena al pulsarlo (nunca sola), se para en cuanto la persona toca algo y, una vez pedida, también lee "Repítelo" y "Explícamelo de otra forma".
+- El botón "Escuchar" está en todas las opciones y en todas las pantallas. La voz solo suena al pulsarlo (nunca sola), se para en cuanto la persona toca algo y, una vez pedida, también lee "Léemelo otra vez" y "Explícamelo de otra forma".
 - Nada depende de ver la pantalla: el salto al móvil ofrece un único código NaviLens y, para quien no pueda escanear, "Enviarme el enlace al móvil".
 - Qué se ha comprobado de verdad y qué falta: [`ACCESSIBILITY.md`](ACCESSIBILITY.md) y el informe automático [`docs/axe-informe.md`](docs/axe-informe.md).
 - Las animaciones de este README respetan `prefers-reduced-motion`.
@@ -95,11 +95,13 @@ web/                     La web (aquí se trabaja)
 tests/                   Pruebas de la lógica (npm test) y de accesibilidad con axe (tests/axe_check.py)
 docs/axe-informe.md      Último informe de axe: 127 pantallas, 0 violaciones
 ACCESSIBILITY.md         Qué se ha comprobado, qué no y cómo repetirlo
+docs/auditoria-legal.md  Revisión legal (España): qué cumple y qué falta para producción
+web/accesibilidad.html   Información de accesibilidad del servicio (Ley 11/2023)
 prototipo/               Versión v4 en un solo archivo (referencia, no se toca)
 assets/                  Animaciones (SVG) de este README
 ```
 
-Abre `web/index.html` en el navegador (doble clic). No hace falta instalar nada. Con `#demo` en la URL se activa el modo rápido. El QR del salto al móvil lleva en la dirección el préstamo elegido y los términos ya confirmados (simulación: en producción la sesión vive en el middleware y el enlace solo lleva un identificador de corta duración). 
+Abre `web/index.html` en el navegador (doble clic). No hace falta instalar nada. Con `#demo` en la URL se muestra al final el tiempo que se ha tardado. El QR del salto al móvil lleva en la dirección el préstamo elegido y los términos ya confirmados (simulación: en producción la sesión vive en el middleware y el enlace solo lleva un identificador de corta duración). 
 
 > Todos los datos de la demo son inventados. No es un banco real ni un contrato real.
 

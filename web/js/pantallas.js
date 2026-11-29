@@ -16,6 +16,11 @@
               revision:'Revisión', resumen:'Resumen', movil:'Seguir en el móvil', firma:'Firma', fin:'Hecho'};
 
   /* ---- ayudas de pantalla ---- */
+  /* Icono de "hecho" (trazo de lucide "check"). Decorativo: el texto de al lado ya lo dice. */
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>';
+  /* Marca de estado de un término: 'ok' confirmado, 'cur' el que se lee ahora, '' pendiente. */
+  function mark(estado){ return '<span class="mark'+(estado?' '+estado:'')+'" aria-hidden="true">'+(estado==='ok'?CHECK:'')+'</span>'; }
+
   PA.updateImporte = function(){
     var k=PA.calc();
     $('impIn').value=grp(S.imp);
@@ -24,7 +29,7 @@
       var lb=$('lb'+n), inp=lb.querySelector('input');
       inp.checked=(S.plazo===n); lb.classList.toggle('sel',S.plazo===n);
     });
-    $('cuotaTxt').innerHTML='<span class="cq1">'+grp(S.imp)+' € en '+S.plazo+' meses</span><span class="cq2">Pagarás '+eur(k.c)+' € al mes</span>';
+    $('cuotaTxt').innerHTML='<span class="cq1">'+grp(S.imp)+' € en '+S.plazo+' meses</span><span class="cq2">Pagarás <span class="num">'+eur(k.c)+' €</span> al mes</span>';
     $('res').innerHTML='<span class="vh">Pides '+grp(S.imp)+' euros en '+S.plazo+' meses. Pagarás cada mes '+eur(k.c)+' euros. </span><span class="k">En total devolverás</span><span class="v">'+eur(k.tot)+' €</span>'
       +'<span class="s">De ellos, '+eur(k.int)+' € son intereses.</span>';
   };
@@ -59,20 +64,21 @@
           var p=PA.PERFILES[id], sel=(S.perfil===id);
           return '<button type="button" class="choice'+(sel?' sel':'')+'" data-act="pref" data-v="'+p.id+'" aria-pressed="'+sel+'">'
             +'<span><span class="t">'+p.nombre+'</span><span class="d">'+p.desc+'</span>'
-            +(sel?'<span class="d"><strong>✔ Seleccionado</strong></span>':'')+'</span></button>';
+            +(sel?'<span class="ok">'+CHECK+'Seleccionado</span>':'')+'</span></button>';
         }).join('');
         return '<p class="lead">Toca una opción para ver cómo queda. Cuando te guste, pulsa Empezar.</p>'+botones
-          +'<p class="note"><strong>La voz te lee cada pantalla sola.</strong> Puedes apagarla con el botón «Voz» de arriba, y pulsar «Repetir» para oírla otra vez.</p>'
+          +'<p class="note"><strong>La voz te lee cada pantalla sola.</strong> Puedes apagarla con el botón «Voz» de arriba, y pulsar «Escuchar» para oírla otra vez.</p>'
+          +'<p class="note"><strong>¿Prefieres letras amarillas sobre fondo negro?</strong> Pulsa «Contraste alto» arriba, en cualquier momento.</p>'
           +'<p class="note">Puedes cambiarlo cuando quieras. No te preguntamos por ninguna discapacidad.</p>';
       }
     },
 
     importe:{ title:function(){ return '¿Cuánto necesitas y en cuánto tiempo?'; }, next:'Continuar',
       /* Lo que lee la voz: el estado actual, sin darlo por decidido y sin cifras que aún pueden cambiar. */
-      voz:function(){ return '¿Cuánto necesitas y en cuánto tiempo? Ahora mismo tienes '+eur(S.imp)+' euros a '+S.plazo+' meses. '
+      voz:function(){ return '¿Cuánto necesitas y en cuánto tiempo? Ahora mismo tienes '+eur(S.imp)+' euros a '+S.plazo+' meses, con una TAE del '+pct(PA.calc().tae)+' por ciento. '
         +'Puedes cambiar la cantidad escribiéndola o con los botones más y menos, y elegir el plazo. Cuando lo tengas, pulsa Continuar.'; },
       html:function(){ return ''
-        +'<p class="sub">'+S.prod.n+'. Interés fijo del '+pct(S.prod.tin)+' %.</p>'
+        +'<p class="sub">'+S.prod.n+'. Interés fijo: TIN '+pct(S.prod.tin)+' %, TAE '+pct(PA.calc().tae)+' %.</p>'
         +'<div class="cuotabar" aria-hidden="true"><span id="cuotaTxt"></span></div>'
         +'<div class="grp"><label class="lab" for="impIn">¿Cuánto dinero necesitas?</label>'
         +'<div class="amountrow"><input id="impIn" class="amount" type="text" inputmode="numeric" autocomplete="off" aria-describedby="imphelp"><span class="unit">euros</span></div>'
@@ -91,20 +97,24 @@
       vh:function(){ return 'Término '+(S.ti+1)+' de '+PA.terms().length; },
       html:function(){
         var L=PA.terms(), t=L[S.ti], id=t.id, q=(S.phase==='q');
-        var out='<p class="sub">Término '+(S.ti+1)+' de '+L.length+'</p>'
+        var marcas=L.map(function(x,i){ return mark(i===S.ti ? 'cur' : (S.st[x.id]==='confirmado' ? 'ok' : '')); }).join('');
+        var out='<p class="sub"><span>Término '+(S.ti+1)+' de '+L.length+'</span><span class="marks">'+marcas+'</span></p>'
           +'<div class="fact" id="clause"><span class="k">El contrato dice</span><span class="s">'+t.cl+'</span></div>';
         if(S.shown[id]) out+='<div class="fact alt"><span class="k">Explicado de otra forma</span><span class="s">'+t.alt+'</span></div>';
         if(q){
           out+='<p class="lab ask" id="ask" tabindex="-1">¿Lo has entendido?</p>'
             +'<button type="button" class="primary" data-act="yes">Sí, lo entiendo</button>'
-            +'<button type="button" class="secondary inmain" data-act="repeat">Repítelo</button>'
+            +'<button type="button" class="secondary inmain" data-act="repeat">Léemelo otra vez</button>'
             +'<button type="button" class="secondary inmain" data-act="alt">Explícamelo de otra forma</button>';
         } else {
           out+='<p class="lab ask" id="ask" tabindex="-1">'+t.ac+'</p>'
             +'<button type="button" class="primary" data-act="ok">Confirmo</button>'
             +'<button type="button" class="secondary inmain" data-act="volver">Volver</button>';
         }
-        return out+'<p id="fb" class="fb" role="status"></p>'; }
+        out+='<p id="fb" class="fb" role="status"></p>';
+        /* Cambiar de modo: agrupado (3) o término a término (7). Las cifras y lo confirmado que coincida se mantienen. */
+        return out+'<button type="button" class="textbtn" data-act="detalle">'
+          +(S.detalle ? 'Prefiero verlo agrupado (3 pasos)' : 'Prefiero verlo término a término (7 pasos)')+'</button>'; }
     },
 
     revision:{ title:function(){ return 'Revisa antes de firmar'; }, next:'Continuar',
@@ -113,22 +123,26 @@
         var L=PA.terms(), ok=L.filter(function(t){ return S.st[t.id]==='confirmado'; }).length;
         var items=L.map(function(t,i){
           var c=S.st[t.id]==='confirmado';
-          return '<li><span class="nm">'+t.nombre+'</span><span class="st">'+(c?'✔ Confirmado':'● Pendiente')+'</span>'
-            +(c?'':' <button type="button" class="secondary inmain" style="margin:.4rem 0 0" data-act="goterm" data-v="'+i+'">Ir a este término</button>')+'</li>'; }).join('');
+          return '<li>'+mark(c?'ok':'')+'<span><span class="nm">'+t.nombre+'</span><span class="st">'+(c?'Confirmado':'Pendiente')+'</span></span>'
+            +(c?'':'<button type="button" class="secondary" data-act="goterm" data-v="'+i+'">Ir a este término</button>')+'</li>'; }).join('');
         return '<p class="lead">Has confirmado '+ok+' de '+L.length+' términos.'+(ok<L.length?' Para firmar tienes que confirmar los que faltan.':'')+'</p><ul class="list">'+items+'</ul>'; }
     },
 
-    resumen:{ title:function(){ return 'Esto es lo que has contratado'; }, next:'Continuar',
+    resumen:{ title:function(){ return 'Esto es lo que vas a contratar'; }, next:'Continuar',
       html:function(){ var k=PA.calc(), r=PA.logica.repartoCada100(k.tot,k.int);
         return '<p class="lead">Resumen en lenguaje claro.</p>'
         +'<div class="fact"><span class="k">Recibes</span><span class="v">'+eur(S.imp)+' euros</span></div>'
         +'<div class="fact"><span class="k">Pagas cada mes</span><span class="v">'+eur(k.c)+' euros</span><span class="s">durante '+k.n+' meses</span></div>'
-        +'<div class="fact"><span class="k">En total pagas</span><span class="v">'+eur(k.tot)+' euros</span><span class="s">De ellos, '+eur(k.int)+' euros son intereses</span></div>'
-        +'<div class="fact"><span class="k">De cada 100 € que devuelves</span><span class="v">'+r.intereses+' € son intereses</span><span class="s">Los otros '+r.capital+' € son el dinero que te prestan.</span>'
+        +'<div class="fact"><span class="k">En total devuelves</span><span class="v">'+eur(k.tot)+' euros</span>'
+        +'<span class="s">Los '+eur(S.imp)+' € que te prestan, más '+eur(k.int)+' € de intereses. Los intereses son lo que te cuesta el préstamo.</span>'
         +'<div class="reparto" aria-hidden="true"><span class="rc" style="width:'+r.capital+'%"></span><span class="ri" style="width:'+r.intereses+'%"></span></div>'
-        +'<div class="leyenda" aria-hidden="true"><span><i class="sw sc"></i> Préstamo '+r.capital+' €</span><span><i class="sw si"></i> Intereses '+r.intereses+' €</span></div></div>'
+        +'<div class="leyenda" aria-hidden="true"><span><i class="sw sc"></i> Te prestan '+eur(S.imp)+' €</span><span><i class="sw si"></i> Intereses '+eur(k.int)+' €</span></div></div>'
         +'<div class="fact"><span class="k">Si te retrasas</span><span class="s">Se cobra un interés extra del '+pct(k.dem)+' % anual solo sobre lo que debes.</span></div>'
-        +'<p class="note"><strong>El documento que vale legalmente es el contrato original</strong> que emite el banco. Este resumen te ayuda a entenderlo.</p>'; }
+        +'<div class="fact"><span class="k">Antes de firmar, la ficha oficial</span>'
+        +'<span class="s">Es la Información normalizada europea (INE): las mismas condiciones en el formato que usan todos los bancos, para que puedas compararlas. Las mantenemos 14 días.</span>'
+        +'<div class="docs"><a id="docI" class="secondary" target="_blank" rel="noopener">Ficha INE<span class="vh"> (se abre en otra pestaña)</span></a></div></div>'
+        +'<p class="note"><strong>El documento que vale legalmente es el contrato original</strong> que emite el banco. Este resumen te ayuda a entenderlo.</p>'; },
+      after:function(){ PA.enlazarDocs(); }
     },
 
     movil:{ title:function(){ return 'Sigue en tu móvil'; }, next:'Terminar en este ordenador',
@@ -161,9 +175,33 @@
         var logs=S.log.map(function(e){ return '<li>'+PA.termName(e.t)+' · '+(e.tipo==='comprension'?'comprensión':'acuerdo')+' · '+e.r+' · '+e.e+' explicaciones · '+e.h+'</li>'; }).join('');
         return '<p class="lab">Has contratado un '+S.prod.n.toLowerCase()+' de '+eur(S.imp)+' euros. Pagarás '+eur(k.c)+' euros al mes durante '+k.n+' meses.</p>'
         +secs
-        +'<div class="fact"><span class="k">Puedes echarte atrás</span><span class="v">14 días</span><span class="s">Sin dar explicaciones.</span></div>'
-        +'<div class="fact"><span class="k">Recibirás</span><span class="s">El contrato original y el resumen claro. En esta demo no se envía nada.</span></div>'
-        +'<details><summary>Registro que guardaría el banco</summary><div class="in"><p class="note" style="margin-top:0">Solo el proceso. Sin datos de salud ni preferencias de accesibilidad.</p><ol class="log">'+logs+'</ol></div></details>'; }
+        +'<div class="fact"><span class="k">Puedes echarte atrás</span><span class="v">14 días</span><span class="s">Sin dar explicaciones. Puedes hacerlo aquí mismo.</span>'
+        +'<div class="docs"><button type="button" class="secondary" data-act="desistir">Desistir del préstamo</button></div></div>'
+        +'<div class="fact"><span class="k">Recibirás</span><span class="s">El contrato original, el resumen claro y la ficha INE. En esta demo no se envía nada: ábrelos aquí.</span>'
+        +'<div class="docs"><a id="docC" class="secondary" target="_blank" rel="noopener">Contrato completo<span class="vh"> (se abre en otra pestaña)</span></a>'
+        +'<a id="docR" class="secondary" target="_blank" rel="noopener">Resumen claro<span class="vh"> (se abre en otra pestaña)</span></a>'
+        +'<a id="docI" class="secondary" target="_blank" rel="noopener">Ficha INE<span class="vh"> (se abre en otra pestaña)</span></a></div></div>'
+        +'<details><summary>Registro que guardaría el banco</summary><div class="in"><p class="note" style="margin-top:0">Solo el proceso. Sin datos de salud ni preferencias de accesibilidad.</p><ol class="log">'+logs+'</ol></div></details>'; },
+      after:function(){ PA.enlazarDocs(); }
+    },
+
+    /* Función de desistimiento (Directiva 2023/2673): desistir desde la misma web, con confirmación y acuse. */
+    desistir:{ title:function(){ return '¿Quieres desistir del préstamo?'; }, next:'Sí, desisto del préstamo',
+      html:function(){ var d=PA.interesDia();
+        return '<p class="lead">Puedes hacerlo durante 14 días desde la firma, sin dar explicaciones y sin pagar ninguna penalización.</p>'
+        +'<div class="fact"><span class="k">Qué tendrás que devolver</span><span class="v">'+eur(S.imp)+' euros</span>'
+        +'<span class="s">Más los intereses de los días que hayas tenido el dinero: '+eur(d)+' € por día. Tienes 30 días para devolverlo.</span></div>'
+        +'<div class="fact"><span class="k">Qué pasa después</span><span class="s">El contrato se cancela. No pagarás ninguna cuota y recibirás un justificante.</span></div>'
+        +'<p class="note">Si no quieres desistir, pulsa Atrás. No cambia nada.</p>'; }
+    },
+
+    desistido:{ title:function(){ return 'Has desistido del préstamo'; }, next:'Empezar de nuevo', noBack:true,
+      html:function(){ var D=S.desist||{};
+        return '<p class="lab">Hemos recibido tu decisión. El contrato queda cancelado.</p>'
+        +'<div class="fact"><span class="k">Justificante</span><span class="v">'+D.num+'</span>'
+        +'<span class="s">Contrato '+PA.docNumero()+'. Recibido el '+D.fecha+' a las '+D.hora+'.</span></div>'
+        +'<div class="fact"><span class="k">Lo que tienes que hacer</span><span class="s">Devolver '+eur(S.imp)+' euros más '+eur(PA.interesDia())+' € por cada día que hayas tenido el dinero, en 30 días como máximo. Te enviaremos cómo hacerlo.</span></div>'
+        +'<p class="note">En esta demo no se envía nada. En la versión real, el justificante llega también por correo.</p>'; }
     }
   };
 })();

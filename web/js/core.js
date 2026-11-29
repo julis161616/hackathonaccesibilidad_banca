@@ -9,6 +9,8 @@
     {id:'reforma',  n:'Préstamo para reforma', d:'Para obras en tu casa',           tin:6.5}
   ];
   PA.PLAZOS = [24,36,48,60,72];
+  /* Solo voces del dispositivo: las «de red» envían el texto leído a Google o Microsoft (RGPD). */
+  PA.VOZ_SOLO_LOCAL = true;
   PA.IMP_MIN = 1000; PA.IMP_MAX = 20000;
 
   PA.$ = function(id){ return document.getElementById(id); };
@@ -25,10 +27,10 @@
 
   /* Estado de la sesión (en memoria; no se guarda nada de la persona) */
   PA.S = {
-    perfil:'estandar', large:false, hc:false, demo:false, vozActiva:false,
+    perfil:'estandar', large:false, hc:false, hcOff:false, demo:false, detalle:false, vozActiva:false,
     prod:PA.PRODS[0], imp:8000, plazo:48,
     step:'pref', ti:0, phase:'q',
-    st:{}, expl:{}, rep:{}, shown:{}, log:[],
+    st:{}, firmas:{}, expl:{}, rep:{}, shown:{}, log:[],
     t0:null, secs:null, fromMobile:false,
     jump:'482913', sms:'731906'
   };
@@ -43,7 +45,7 @@
      middleware y el enlace solo lleva un identificador firmado y de corta duración. */
   PA.encodeEstado = function(){
     var S=PA.S, conf=Object.keys(S.st).filter(function(k){ return S.st[k]==='confirmado'; });
-    var d={p:S.prod.id, i:S.imp, n:S.plazo, d:S.demo?1:0, c:conf};
+    var d={p:S.prod.id, i:S.imp, n:S.plazo, d:S.demo?1:0, t:S.detalle?1:0, c:conf};
     return btoa(JSON.stringify(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   };
 
@@ -56,9 +58,9 @@
       if(typeof d.i!=='number' || d.i<PA.IMP_MIN || d.i>PA.IMP_MAX || d.i%100!==0) return false;
       if(PA.PLAZOS.indexOf(d.n)<0 || !Array.isArray(d.c)) return false;
       var S=PA.S;
-      S.prod=prod; S.imp=d.i; S.plazo=d.n; S.demo=(d.d===1);
-      var validos=PA.terms().map(function(t){ return t.id; });
-      d.c.forEach(function(id){ if(validos.indexOf(id)>=0) S.st[id]='confirmado'; });
+      S.prod=prod; S.imp=d.i; S.plazo=d.n; S.demo=(d.d===1); S.detalle=(d.t===1);
+      /* El enlace lleva el importe y el plazo con que se confirmó: la frase aceptada es la de ahora */
+      PA.terms().forEach(function(t){ if(d.c.indexOf(t.id)>=0){ S.st[t.id]='confirmado'; S.firmas[t.id]=t.ac; } });
       return true;
     }catch(e){ return false; }
   };
